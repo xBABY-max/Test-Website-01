@@ -10,12 +10,6 @@ A full-stack, zero-dependency Windows web application built to share tech knowle
    ```
 2. Open **`http://localhost:8080/`** in your browser.
 
-## Default Admin Account
-- **Email:** `admin@techpulselk.dev`
-- **Username:** `admin_lk`
-- **Password:** `Admin@TechLK2026`
-
-> Change or manage roles from **Admin Studio** once signed in.
 
 ## Features Included
 
