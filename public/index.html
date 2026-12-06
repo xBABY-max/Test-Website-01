@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPulse LK — Sri Lanka & Global Tech Knowledge Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- Reading / Scroll Progress Bar -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#hero" class="brand" aria-label="TechPulse LK Home">
+        <span class="brand-logo" aria-hidden="true">
+          <span class="pulse-ring"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="navSiteName">TechPulse LK</strong>
+          <small id="navTagline">Sri Lanka & Global Tech Hub</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#newsSection" class="nav-link">Live News</a>
+        <a href="#knowledgeSection" class="nav-link">Knowledge Hub</a>
+        <a href="#gameSection" class="nav-link">
+          Mini-Game
+          <span id="navGameLockBadge" class="badge-mini" title="Sign in required to play">🔒</span>
+        </a>
+        <button id="navAdminBtn" class="nav-link nav-admin-btn hidden" type="button">
+          ⚡ Admin Studio
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <!-- Prominent Dark / Light Mode Toggle right at the top -->
+        <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Switch between Dark and Light mode" title="Toggle Dark / Light Mode">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span id="themeToggleLabel" class="theme-label">Dark</span>
+        </button>
+
+        <!-- Auth Buttons (Logged Out) -->
+        <div id="authGuestActions" class="auth-actions">
+          <button id="openSignInBtn" class="btn btn-ghost" type="button">Sign In</button>
+          <button id="openSignUpBtn" class="btn btn-primary" type="button">Sign Up</button>
+        </div>
+
+        <!-- User Pill (Logged In) -->
+        <div id="authUserPanel" class="user-panel hidden">
+          <div class="user-pill" id="userProfileTrigger" title="Your Account">
+            <span class="user-avatar" id="userAvatarInitial">U</span>
+            <span class="user-meta">
+              <strong id="userHandleText">@user</strong>
+              <small id="userScoreText">Best: 0</small>
+            </span>
+          </div>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Breaking Tech Ticker -->
+  <div class="ticker-bar" aria-label="Latest Tech Headlines">
+    <div class="ticker-label">
+      <span class="live-dot"></span>
+      <span>DAILY AUTO-FEED</span>
+    </div>
+    <div class="ticker-viewport">
+      <div id="tickerTrack" class="ticker-track">
+        <span>Loading latest Sri Lankan & global tech releases...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement Banner (Admin Editable) -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container announcement-inner">
+      <span class="shield-pill">🛡️ TechShield Protected</span>
+      <p id="announcementText">Daily Auto-Sync Active: Tracking Sri Lankan tech releases & global breakthroughs in real time.</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section with Interactive Neural Canvas -->
+    <section id="hero" class="hero-section">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge" id="heroBadge">LIVE TECH INTELLIGENCE • SRI LANKA & GLOBAL</div>
+          <h1 class="hero-title" id="heroTitle">Master Tomorrow's Tech, Today.</h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Explore daily auto-updated tech releases from Sri Lanka and around the world, learn deep engineering concepts, and defend the neural grid.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#newsSection" class="btn btn-primary btn-lg">Explore Live Releases</a>
+            <a href="#knowledgeSection" class="btn btn-outline btn-lg">Learn Tech Concepts</a>
+            <a href="#gameSection" class="btn btn-accent btn-lg">⚡ Play Mini-Game</a>
+          </div>
+          <p class="hero-note">
+            Open Knowledge Access — Sign In is optional to read news & guides, and required only for the Neural Firewall Mini-Game & Admin Studio.
+          </p>
+        </div>
+
+        <div class="hero-telemetry reveal">
+          <div class="telemetry-card glass-card">
+            <div class="telemetry-header">
+              <span class="telemetry-title">SYSTEM TELEMETRY</span>
+              <span class="status-badge status-live">● AUTO-SYNC ON</span>
+            </div>
+            <div class="telemetry-stats">
+              <div class="stat-box">
+                <span class="stat-num" id="statLkCount">0</span>
+                <span class="stat-label">🇱🇰 Sri Lanka Updates</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" id="statGlobalCount">0</span>
+                <span class="stat-label">🌍 Global Releases</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" id="statKnowledgeCount">0</span>
+                <span class="stat-label">📚 Knowledge Guides</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" id="statSyncInterval">24h</span>
+                <span class="stat-label">⏱️ Auto-Update Cycle</span>
+              </div>
+            </div>
+            <div class="telemetry-footer">
+              <div>
+                <small>Last Synced</small>
+                <strong id="lastSyncTime">Syncing...</strong>
+              </div>
+              <div>
+                <small>Next Daily Auto-Update</small>
+                <strong id="nextSyncCountdown">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Auto-Updating Tech News Section -->
+    <section id="newsSection" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">AUTO-UPDATED DAILY</span>
+            <h2 class="section-title">Sri Lanka & Global Tech Releases</h2>
+            <p class="section-desc">Fresh hardware, AI, software, cybersecurity, and local startup launches updated automatically every day.</p>
+          </div>
+          <div class="news-search-wrap">
+            <input type="search" id="newsSearchInput" class="input-field" placeholder="Search AI, Sri Lanka, startups, cloud..." aria-label="Search tech news" />
+          </div>
+        </div>
+
+        <div class="filter-toolbar reveal">
+          <div class="region-tabs" role="tablist" aria-label="Filter news by region">
+            <button class="tab-btn active" data-region="ALL" type="button">All Updates</button>
+            <button class="tab-btn" data-region="LK" type="button">🇱🇰 Sri Lanka Releases</button>
+            <button class="tab-btn" data-region="GLOBAL" type="button">🌍 International Releases</button>
+          </div>
+          <div id="categoryPills" class="category-pills">
+            <button class="pill-btn active" data-category="ALL" type="button">All Topics</button>
+            <button class="pill-btn" data-category="Sri Lanka Tech" type="button">Sri Lanka Tech</button>
+            <button class="pill-btn" data-category="AI & ML" type="button">AI & ML</button>
+            <button class="pill-btn" data-category="Cybersecurity" type="button">Cybersecurity</button>
+            <button class="pill-btn" data-category="Hardware & Devices" type="button">Hardware</button>
+            <button class="pill-btn" data-category="Cloud & Dev" type="button">Cloud & Dev</button>
+          </div>
+        </div>
+
+        <div id="newsGrid" class="news-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Knowledge Hub Section -->
+    <section id="knowledgeSection" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">TECH KNOWLEDGE BASE</span>
+            <h2 class="section-title">Deep-Dive Engineering & Tech Guides</h2>
+            <p class="section-desc">Clear, practical knowledge modules designed to help learners understand how modern systems actually work.</p>
+          </div>
+        </div>
+
+        <div id="knowledgeGrid" class="knowledge-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative Tech Mini-Game Section (Login Mandatory!) -->
+    <section id="gameSection" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">INTERACTIVE TECH ARENA</span>
+            <h2 class="section-title">Neural Firewall: Packet Breach</h2>
+            <p class="section-desc">
+              Defend the Colombo Core Server! Zap malicious payloads (<code>SQLi</code>, <code>DDOS</code>, <code>0-DAY</code>) before breach, let trusted packets (<code>TLS_OK</code>) pass safely, and trigger golden <code>EMP</code> patches.
+            </p>
+          </div>
+          <div id="playerStatsBar" class="player-stats-bar hidden">
+            <div class="mini-stat">
+              <small>Operator</small>
+              <strong id="gameOperatorName">@user</strong>
+            </div>
+            <div class="mini-stat">
+              <small>Personal Best</small>
+              <strong id="gamePersonalBest">0</strong>
+            </div>
+            <div class="mini-stat">
+              <small>Cyber Rank</small>
+              <strong id="gameCyberRank">Script Kiddie</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-shell glass-card reveal">
+          <!-- Locked Overlay when NOT Signed In -->
+          <div id="gameLockOverlay" class="game-lock-overlay">
+            <div class="lock-card">
+              <div class="lock-icon-ring">🔒</div>
+              <h3>Sign In Required to Play</h3>
+              <p>
+                Reading tech news & knowledge guides is 100% open to everyone. To play <strong>Neural Firewall</strong> and save your cyber score to your private profile, please sign in or create a free unique username.
+              </p>
+              <div class="lock-actions">
+                <button id="gameLoginBtn" class="btn btn-primary btn-lg" type="button">Sign In to Play</button>
+                <button id="gameSignupBtn" class="btn btn-outline btn-lg" type="button">Create Free Account</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Game HUD + Canvas -->
+          <div class="game-hud">
+            <div class="hud-group">
+              <span class="hud-pill">Score: <strong id="hudScore">0</strong></span>
+              <span class="hud-pill">Wave: <strong id="hudWave">1</strong></span>
+              <span class="hud-pill">Combo: <strong id="hudCombo">x1</strong></span>
+            </div>
+            <div class="hud-integrity-wrap">
+              <span>Core Integrity</span>
+              <div class="integrity-track">
+                <div id="hudIntegrityBar" class="integrity-fill" style="width: 100%"></div>
+              </div>
+              <strong id="hudIntegrityText">100%</strong>
+            </div>
+            <div class="hud-controls">
+              <button id="gameSoundBtn" class="btn btn-ghost btn-sm" type="button">🔊 Sound On</button>
+              <button id="gameStartBtn" class="btn btn-primary btn-sm" type="button">▶ Start Mission</button>
+            </div>
+          </div>
+
+          <div class="game-canvas-wrap">
+            <canvas id="gameCanvas" width="900" height="460"></canvas>
+            <div id="gameBannerOverlay" class="game-banner-overlay">
+              <h4 id="gameBannerTitle">NEURAL FIREWALL READY</h4>
+              <p id="gameBannerDesc">Click/Tap red threat packets or press keys [A] [S] [D] [F] / [1] [2] [3] [4] to fire lane lasers. Let green TLS packets pass safely!</p>
+              <button id="gameOverlayStartBtn" class="btn btn-primary btn-lg" type="button">Launch Defense</button>
+            </div>
+          </div>
+
+          <div class="game-legend">
+            <span><i class="dot-red"></i> Red Threats (SQLi / DDOS / TROJAN): <strong>Click or [A/S/D/F] to Zap</strong></span>
+            <span><i class="dot-green"></i> Green Trusted (TLS_OK / LK_NODE): <strong>Let Pass (+Combo!)</strong></span>
+            <span><i class="dot-gold"></i> Gold Power-Up (EMP / PATCH): <strong>Click to Activate</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerSiteName">TechPulse LK</strong>
+        <p>Sharing tech knowledge & daily Sri Lankan + global tech updates. Built with TechShield security.</p>
+      </div>
+      <div class="footer-meta">
+        <span>🔒 User directory is strictly private (Admin-only)</span>
+        <span>⚡ Daily Auto-Updating Feed</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= AUTH MODAL (Sign In / Sign Up / Google / Bot Verifier) ================= -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="closeAuthModal" type="button" aria-label="Close modal">✕</button>
+
+      <div class="auth-header">
+        <span class="shield-pill">🛡️ TechShield Bot-Protected Auth</span>
+        <h3 id="authModalTitle">Sign In to TechPulse LK</h3>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabSignIn" class="auth-tab active" type="button">Sign In</button>
+        <button id="tabSignUp" class="auth-tab" type="button">Sign Up</button>
+      </div>
+
+      <!-- Google Login Button + Optional Live GIS Container -->
+      <div class="google-section">
+        <div id="googleGisBtnWrap" class="hidden"></div>
+        <button id="googleCustomBtn" class="btn-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <!-- Google Email + Unique Username Sub-Flow -->
+        <div id="googleFlowBox" class="google-flow-box hidden">
+          <p class="google-flow-note" id="googleFlowNote">Enter your Google email to continue:</p>
+          <div class="form-group">
+            <label for="googleEmailInput">Google Email</label>
+            <input type="email" id="googleEmailInput" class="input-field" placeholder="you@gmail.com" />
+          </div>
+          <div id="googleUsernameGroup" class="form-group hidden">
+            <label for="googleUsernameInput">Choose Unique Username (Cannot repeat)</label>
+            <input type="text" id="googleUsernameInput" class="input-field" placeholder="e.g. kavindu_dev" maxlength="20" />
+            <small id="googleUsernameStatus" class="field-hint"></small>
+          </div>
+          <div class="google-flow-actions">
+            <button id="googleFlowCancelBtn" class="btn btn-ghost btn-sm" type="button">Back</button>
+            <button id="googleFlowSubmitBtn" class="btn btn-primary btn-sm" type="button">Verify & Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-or"><span>or with Email & Password</span></div>
+
+      <form id="authForm" novalidate>
+        <!-- Hidden Honeypot against automated bots -->
+        <div class="hp-trap" aria-hidden="true">
+          <label for="hpWebsite">Website</label>
+          <input type="text" id="hpWebsite" name="website_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- Sign Up Only: Unique Username -->
+        <div id="signUpUsernameGroup" class="form-group hidden">
+          <label for="authUsername">Unique Username <span class="req">*</span></label>
+          <input type="text" id="authUsername" class="input-field" placeholder="e.g. sahan_tech (3-20 chars, letters/numbers/_)" maxlength="20" autocomplete="username" />
+          <small id="usernameCheckMsg" class="field-hint">Usernames are unique and cannot repeat.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail" id="authEmailLabel">Email or Username</label>
+          <input type="text" id="authEmail" class="input-field" placeholder="you@example.com or @username" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" class="input-field" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+
+        <!-- TechShield Bot Verifier Widget -->
+        <div class="bot-verifier-box" id="botVerifierBox">
+          <div class="bot-verifier-head">
+            <span>🛡️ Bot Verifier (Security Check)</span>
+            <button type="button" id="refreshChallengeBtn" class="btn-link" title="New Challenge">↻ Refresh</button>
+          </div>
+
+          <!-- Slider Human Verification -->
+          <div class="slider-verify-wrap">
+            <input type="range" id="humanSlider" min="0" max="100" value="0" class="human-slider" aria-label="Slide to right to verify you are human" />
+            <div class="slider-status" id="sliderStatusText">Slide all the way right to unlock →</div>
+          </div>
+
+          <!-- Dynamic Server-Signed Math/Logic Check -->
+          <div class="challenge-row">
+            <span id="challengeQuestion" class="challenge-question">Loading check...</span>
+            <input type="text" id="challengeAnswer" class="input-field input-sm challenge-input" placeholder="Answer" inputmode="numeric" required />
+          </div>
+        </div>
+
+        <div id="authErrorBox" class="form-error hidden" role="alert"></div>
+
+        <button id="authSubmitBtn" class="btn btn-primary btn-block btn-lg" type="submit">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= KNOWLEDGE / NEWS READER MODAL ================= -->
+  <div id="readerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal-card modal-lg glass-card">
+      <button class="modal-close" id="closeReaderModal" type="button" aria-label="Close reader">✕</button>
+      <div class="reader-meta" id="readerMeta"></div>
+      <h2 id="readerTitle" class="reader-title"></h2>
+      <div id="readerBody" class="reader-body"></div>
+      <div id="readerFooter" class="reader-footer"></div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN STUDIO MODAL (STRICTLY ADMIN ONLY) ================= -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card modal-xl glass-card">
+      <button class="modal-close" id="closeAdminModal" type="button" aria-label="Close Admin Studio">✕</button>
+      <div class="admin-header">
+        <div>
+          <span class="shield-pill">⚡ ADMIN CONTROL STUDIO</span>
+          <h3 id="adminModalTitle">Manage Site, Auto-News, Knowledge & Private Users</h3>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-admin-tab="config" type="button">⚙️ Site & OAuth Config</button>
+        <button class="admin-tab" data-admin-tab="news" type="button">📰 News & Daily Sync</button>
+        <button class="admin-tab" data-admin-tab="knowledge" type="button">📚 Knowledge Hub</button>
+        <button class="admin-tab" data-admin-tab="users" type="button">🔐 Private Users & Sessions</button>
+      </div>
+
+      <!-- Tab 1: Site Config -->
+      <div id="adminTab-config" class="admin-pane">
+        <form id="adminConfigForm" class="admin-form-grid">
+          <div class="form-group">
+            <label>Site Name</label>
+            <input type="text" id="cfgSiteName" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label>Tagline</label>
+            <input type="text" id="cfgTagline" class="input-field" />
+          </div>
+          <div class="form-group full-col">
+            <label>Top Announcement Banner</label>
+            <input type="text" id="cfgAnnouncement" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label>Hero Badge</label>
+            <input type="text" id="cfgHeroBadge" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label>Auto-Update Interval (Hours)</label>
+            <input type="number" id="cfgAutoHours" class="input-field" min="1" max="168" />
+          </div>
+          <div class="form-group full-col">
+            <label>Hero Title</label>
+            <input type="text" id="cfgHeroTitle" class="input-field" />
+          </div>
+          <div class="form-group full-col">
+            <label>Hero Subtitle</label>
+            <textarea id="cfgHeroSubtitle" class="input-field" rows="2"></textarea>
+          </div>
+          <div class="form-group full-col">
+            <label>Google OAuth Client ID (Optional — Leave blank for built-in Local Google Mode)</label>
+            <input type="text" id="cfgGoogleClientId" class="input-field" placeholder="e.g. 123456-abc.apps.googleusercontent.com" />
+          </div>
+          <div class="full-col">
+            <button class="btn btn-primary" type="submit">Save Site Configuration</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 2: News & Daily Sync -->
+      <div id="adminTab-news" class="admin-pane hidden">
+        <div class="admin-toolbar">
+          <button id="adminSyncNewsBtn" class="btn btn-accent" type="button">🔄 Sync Live LK & Global Tech News Now</button>
+          <span id="adminSyncStatus" class="field-hint"></span>
+        </div>
+
+        <form id="adminNewsForm" class="admin-form-grid admin-subcard">
+          <h4 class="full-col">Add Custom Tech News Release</h4>
+          <div class="form-group full-col">
+            <label>Headline Title</label>
+            <input type="text" id="admNewsTitle" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <label>Region</label>
+            <select id="admNewsRegion" class="input-field">
+              <option value="LK">🇱🇰 Sri Lanka Release</option>
+              <option value="GLOBAL">🌍 International Release</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="admNewsCategory" class="input-field">
+              <option value="Sri Lanka Tech">Sri Lanka Tech</option>
+              <option value="AI & ML">AI & ML</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+              <option value="Hardware & Devices">Hardware & Devices</option>
+              <option value="Cloud & Dev">Cloud & Dev</option>
+              <option value="Tech & Innovation">Tech & Innovation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Source Name</label>
+            <input type="text" id="admNewsSource" class="input-field" placeholder="TechPulse Admin" />
+          </div>
+          <div class="form-group">
+            <label>Article Link URL</label>
+            <input type="url" id="admNewsUrl" class="input-field" placeholder="https://..." />
+          </div>
+          <div class="form-group full-col">
+            <label>Summary</label>
+            <textarea id="admNewsSummary" class="input-field" rows="2" required></textarea>
+          </div>
+          <div class="form-group full-col checkbox-row">
+            <label><input type="checkbox" id="admNewsPinned" /> Pin this story to the top</label>
+            <button class="btn btn-primary" type="submit">Publish News Story</button>
+          </div>
+        </form>
+
+        <div id="adminNewsList" class="admin-list"></div>
+      </div>
+
+      <!-- Tab 3: Knowledge Hub -->
+      <div id="adminTab-knowledge" class="admin-pane hidden">
+        <form id="adminKnowledgeForm" class="admin-form-grid admin-subcard">
+          <h4 class="full-col">Publish Tech Knowledge Guide</h4>
+          <div class="form-group full-col">
+            <label>Guide Title</label>
+            <input type="text" id="admKnowTitle" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="admKnowCat" class="input-field" placeholder="AI & ML / Cybersecurity" />
+          </div>
+          <div class="form-group">
+            <label>Difficulty</label>
+            <select id="admKnowDiff" class="input-field">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Read Time</label>
+            <input type="text" id="admKnowReadTime" class="input-field" placeholder="5 min read" />
+          </div>
+          <div class="form-group">
+            <label>Tags (comma separated)</label>
+            <input type="text" id="admKnowTags" class="input-field" placeholder="AI, Cloud, Security" />
+          </div>
+          <div class="form-group full-col">
+            <label>Short Summary</label>
+            <input type="text" id="admKnowSummary" class="input-field" />
+          </div>
+          <div class="form-group full-col">
+            <label>Full Guide Content (Use ## for headings)</label>
+            <textarea id="admKnowContent" class="input-field" rows="4" required></textarea>
+          </div>
+          <div class="full-col">
+            <button class="btn btn-primary" type="submit">Publish Knowledge Guide</button>
+          </div>
+        </form>
+
+        <div id="adminKnowledgeList" class="admin-list"></div>
+      </div>
+
+      <!-- Tab 4: Private Users & Sessions (ADMIN ONLY) -->
+      <div id="adminTab-users" class="admin-pane hidden">
+        <div class="privacy-notice">
+          🔒 <strong>Strict Privacy Enforcement:</strong> User records and active login statuses are NEVER exposed publicly. Only administrators can view this table.
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Auth</th>
+                <th>Status</th>
+                <th>Role</th>
+                <th>Game High Score</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/js/game.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
