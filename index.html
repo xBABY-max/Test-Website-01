@@ -1,0 +1,3984 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPulse LK — Sri Lanka & Global Tech Knowledge Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark Theme (Cyber Obsidian) */
+html[data-theme="dark"] {
+  --bg: #070b14;
+  --bg-alt: #0b1120;
+  --surface: rgba(17, 25, 44, 0.78);
+  --surface-solid: #11192c;
+  --surface-hover: #17233d;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(56, 189, 248, 0.38);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #06b6d4;
+  --primary-hover: #22d3ee;
+  --primary-fg: #04131a;
+  --accent: #8b5cf6;
+  --emerald: #10b981;
+  --danger: #f43f5e;
+  --gold: #f59e0b;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --glow-1: rgba(6, 182, 212, 0.18);
+  --glow-2: rgba(139, 92, 246, 0.16);
+  --ticker-bg: #0c1426;
+}
+
+/* Light Theme (Crisp Editorial Lab) */
+html[data-theme="light"] {
+  --bg: #f4f7fb;
+  --bg-alt: #eaf0f8;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-hover: #f8fafc;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(2, 132, 199, 0.4);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-fg: #ffffff;
+  --accent: #7c3aed;
+  --emerald: #059669;
+  --danger: #e11d48;
+  --gold: #d97706;
+  --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  --glow-1: rgba(2, 132, 199, 0.12);
+  --glow-2: rgba(124, 58, 237, 0.10);
+  --ticker-bg: #e2e8f0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+p { margin: 0 0 1rem; }
+a { color: inherit; text-decoration: none; }
+code {
+  font-family: var(--font-mono);
+  background: rgba(6, 182, 212, 0.14);
+  color: var(--primary);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
+
+.hidden { display: none !important; }
+
+.container {
+  width: min(1220px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--emerald));
+  z-index: 200;
+  transition: width 0.1s linear;
+}
+
+/* Top Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.32);
+}
+
+.pulse-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 15px;
+  border: 2px solid var(--primary);
+  opacity: 0;
+  animation: pulseRing 2.6s infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.92); opacity: 0.65; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-text small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.nav-admin-btn {
+  color: var(--gold);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.nav-admin-btn:hover {
+  background: rgba(245, 158, 11, 0.22);
+  color: var(--gold);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Prominent Theme Toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(6, 182, 212, 0.2);
+}
+
+.theme-icon-wrap {
+  display: inline-flex;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle:hover .theme-icon-wrap {
+  transform: rotate(24deg) scale(1.08);
+}
+
+html[data-theme="dark"] .icon-moon { display: none; }
+html[data-theme="light"] .icon-sun { display: none; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn:active { transform: scale(0.97); }
+.btn-lg { padding: 0.8rem 1.35rem; font-size: 0.95rem; border-radius: 12px; }
+.btn-sm { padding: 0.4rem 0.78rem; font-size: 0.8rem; }
+.btn-block { width: 100%; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #0ea5e9);
+  color: var(--primary-fg);
+  box-shadow: 0 8px 22px rgba(6, 182, 212, 0.28);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), #ec4899);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.28);
+}
+
+.btn-accent:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  background: rgba(6, 182, 212, 0.1);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.btn-danger {
+  background: rgba(244, 63, 94, 0.14);
+  color: var(--danger);
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-actions, .user-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.28rem 0.7rem 0.28rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-solid);
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #fff;
+  background: var(--primary);
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.user-meta strong { font-size: 0.8rem; }
+.user-meta small { font-size: 0.68rem; color: var(--primary); font-family: var(--font-mono); }
+
+/* Ticker */
+.ticker-bar {
+  display: flex;
+  align-items: center;
+  background: var(--ticker-bg);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  height: 36px;
+  font-size: 0.8rem;
+}
+
+.ticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 1rem;
+  height: 100%;
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.ticker-viewport {
+  overflow: hidden;
+  flex: 1;
+  position: relative;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: marquee 48s linear infinite;
+}
+
+.ticker-viewport:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Announcement Bar */
+.announcement-bar {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 0;
+  font-size: 0.83rem;
+}
+
+.announcement-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.announcement-inner p { margin: 0; color: var(--text-muted); }
+
+.shield-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  padding: 4.5rem 0 4rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+.hero-glow-1 { top: -180px; left: -120px; background: var(--glow-1); }
+.hero-glow-2 { bottom: -180px; right: -100px; background: var(--glow-2); }
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid var(--border-strong);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 1.1rem;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  background: linear-gradient(120deg, var(--text) 35%, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.06rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.hero-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.glass-card {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.telemetry-card {
+  padding: 1.5rem;
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.telemetry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.1rem;
+}
+
+.telemetry-title {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+}
+
+.status-live {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--emerald);
+}
+
+.telemetry-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+}
+
+.stat-box {
+  background: rgba(148, 163, 184, 0.07);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.telemetry-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.telemetry-footer small { display: block; color: var(--text-muted); }
+.telemetry-footer strong { font-family: var(--font-mono); font-size: 0.78rem; }
+
+/* Sections */
+.section { padding: 4rem 0; }
+.section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.8rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+
+.section-title { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+.section-desc { color: var(--text-muted); max-width: 62ch; margin: 0; }
+
+.news-search-wrap { min-width: 280px; flex: 0 1 340px; }
+
+.input-field {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+}
+
+.input-sm { padding: 0.4rem 0.65rem; font-size: 0.85rem; }
+
+/* Filters */
+.filter-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.region-tabs {
+  display: inline-flex;
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.25rem;
+  gap: 0.25rem;
+}
+
+.tab-btn {
+  padding: 0.5rem 0.95rem;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pill-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pill-btn.active, .pill-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(6, 182, 212, 0.1);
+}
+
+/* News & Knowledge Grids */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.news-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  animation: fadeSlideUp 0.45s ease both;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-badges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.region-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+}
+
+.region-lk {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--gold);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.region-global {
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--primary);
+  border: 1px solid rgba(6, 182, 212, 0.32);
+}
+
+.cat-tag {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.news-card h3 {
+  font-size: 1.07rem;
+  margin-bottom: 0.55rem;
+}
+
+.news-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.85rem;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.read-link {
+  color: var(--primary);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.knowledge-card {
+  padding: 1.45rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.knowledge-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.diff-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(139, 92, 246, 0.16);
+  color: var(--accent);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0.85rem;
+}
+
+.tag-chip {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-muted);
+}
+
+/* Mini-Game Section */
+.player-stats-bar {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mini-stat {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.5rem 0.9rem;
+}
+
+.mini-stat small { display: block; font-size: 0.7rem; color: var(--text-muted); }
+.mini-stat strong { font-family: var(--font-mono); color: var(--primary); }
+
+.game-shell {
+  position: relative;
+  padding: 1.25rem;
+  overflow: hidden;
+}
+
+.game-lock-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(7, 11, 20, 0.74);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+html[data-theme="light"] .game-lock-overlay {
+  background: rgba(241, 245, 249, 0.82);
+}
+
+.lock-card {
+  max-width: 480px;
+  text-align: center;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.lock-icon-ring {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.7rem;
+  background: rgba(6, 182, 212, 0.14);
+  border: 2px solid var(--primary);
+}
+
+.lock-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.hud-group, .hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hud-pill {
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+}
+
+.hud-integrity-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+}
+
+.integrity-track {
+  width: 130px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+
+.integrity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald), var(--primary));
+  transition: width 0.2s ease;
+}
+
+.game-canvas-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #050912;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+.game-banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(5, 9, 18, 0.72);
+  color: #f8fafc;
+}
+
+.game-banner-overlay p {
+  max-width: 52ch;
+  color: #cbd5e1;
+}
+
+.game-legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.game-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.dot-red { background: #f43f5e; }
+.dot-green { background: #10b981; }
+.dot-gold { background: #f59e0b; }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.modal-card {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 1.8rem;
+  animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-lg { width: min(760px, 100%); }
+.modal-xl { width: min(980px, 100%); }
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.auth-header { margin-bottom: 1rem; }
+.auth-header h3 { margin-top: 0.6rem; font-size: 1.35rem; }
+
+.auth-tabs, .admin-tabs {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.auth-tab, .admin-tab {
+  flex: 1;
+  padding: 0.55rem 0.85rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-tab.active, .admin-tab.active {
+  background: rgba(6, 182, 212, 0.14);
+  color: var(--primary);
+  border-color: var(--border-strong);
+}
+
+.btn-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.72rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-google:hover {
+  border-color: var(--primary);
+  background: var(--surface-hover);
+}
+
+.google-flow-box {
+  margin-top: 0.75rem;
+  padding: 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: rgba(6, 182, 212, 0.06);
+}
+
+.google-flow-note { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+.google-flow-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+.divider-or {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.divider-or::before, .divider-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.form-group {
+  margin-bottom: 0.9rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.32rem;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.hint-ok { color: var(--emerald); }
+.hint-err { color: var(--danger); }
+
+.hp-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Bot Verifier Box */
+.bot-verifier-box {
+  padding: 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(16, 185, 129, 0.06);
+  margin-bottom: 1rem;
+}
+
+.bot-verifier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--emerald);
+  margin-bottom: 0.6rem;
+}
+
+.slider-verify-wrap {
+  margin-bottom: 0.7rem;
+}
+
+.human-slider {
+  width: 100%;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+.slider-status {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.slider-status.verified {
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.challenge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.challenge-question {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.challenge-input {
+  width: 100px;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+.form-error {
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: var(--danger);
+  font-size: 0.84rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Reader Modal */
+.reader-meta {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.reader-title { font-size: 1.65rem; margin-bottom: 1rem; }
+.reader-body h4 { margin-top: 1.25rem; color: var(--primary); }
+.reader-body p, .reader-body li { color: var(--text-muted); }
+.reader-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Admin Studio */
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.full-col { grid-column: 1 / -1; }
+
+.admin-subcard {
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(148, 163, 184, 0.05);
+  margin-bottom: 1rem;
+}
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.checkbox-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.admin-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  font-size: 0.85rem;
+}
+
+.privacy-notice {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: var(--emerald);
+  font-size: 0.84rem;
+  margin-bottom: 1rem;
+}
+
+.table-scroll { overflow-x: auto; }
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.admin-table th, .admin-table td {
+  text-align: left;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-table th {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+}
+
+.status-online { color: var(--emerald); font-weight: 700; }
+.status-offline { color: var(--text-muted); }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* Reveal on Scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: var(--surface-solid);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 0.86rem;
+  animation: modalIn 0.22s ease;
+}
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .admin-form-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- Reading / Scroll Progress Bar -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#hero" class="brand" aria-label="TechPulse LK Home">
+        <span class="brand-logo" aria-hidden="true">
+          <span class="pulse-ring"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="navSiteName">TechPulse LK</strong>
+          <small id="navTagline">Sri Lanka & Global Tech Hub</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#newsSection" class="nav-link">Live News</a>
+        <a href="#knowledgeSection" class="nav-link">Knowledge Hub</a>
+        <a href="#gameSection" class="nav-link">
+          Mini-Game
+          <span id="navGameLockBadge" class="badge-mini" title="Sign in required to play">🔒</span>
+        </a>
+        <button id="navAdminBtn" class="nav-link nav-admin-btn hidden" type="button">
+          ⚡ Admin Studio
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <!-- Prominent Dark / Light Mode Toggle right at the top -->
+        <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Switch between Dark and Light mode" title="Toggle Dark / Light Mode">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span id="themeToggleLabel" class="theme-label">Dark</span>
+        </button>
+
+        <!-- Auth Buttons (Logged Out) -->
+        <div id="authGuestActions" class="auth-actions">
+          <button id="openSignInBtn" class="btn btn-ghost" type="button">Sign In</button>
+          <button id="openSignUpBtn" class="btn btn-primary" type="button">Sign Up</button>
+        </div>
+
+        <!-- User Pill (Logged In) -->
+        <div id="authUserPanel" class="user-panel hidden">
+          <div class="user-pill" id="userProfileTrigger" title="Your Account">
+            <span class="user-avatar" id="userAvatarInitial">U</span>
+            <span class="user-meta">
+              <strong id="userHandleText">@user</strong>
+              <small id="userScoreText">Best: 0</small>
+            </span>
+          </div>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Breaking Tech Ticker -->
+  <div class="ticker-bar" aria-label="Latest Tech Headlines">
+    <div class="ticker-label">
+      <span class="live-dot"></span>
+      <span>DAILY AUTO-FEED</span>
+    </div>
+    <div class="ticker-viewport">
+      <div id="tickerTrack" class="ticker-track">
+        <span>Loading latest Sri Lankan & global tech releases...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement Banner (Admin Editable) -->
+  <div id="announcementBar" class="announcement-bar">
+    <div class="container announcement-inner">
+      <span class="shield-pill">🛡️ TechShield Protected</span>
+      <p id="announcementText">Daily Auto-Sync Active: Tracking Sri Lankan tech releases & global breakthroughs in real time.</p>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section with Interactive Neural Canvas -->
+    <section id="hero" class="hero-section">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge" id="heroBadge">LIVE TECH INTELLIGENCE • SRI LANKA & GLOBAL</div>
+          <h1 class="hero-title" id="heroTitle">Master Tomorrow's Tech, Today.</h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Explore daily auto-updated tech releases from Sri Lanka and around the world, learn deep engineering concepts, and defend the neural grid.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#newsSection" class="btn btn-primary btn-lg">Explore Live Releases</a>
+            <a href="#knowledgeSection" class="btn btn-outline btn-lg">Learn Tech Concepts</a>
+            <a href="#gameSection" class="btn btn-accent btn-lg">⚡ Play Mini-Game</a>
+          </div>
+          <p class="hero-note">
+            Open Knowledge Access — Sign In is optional to read news & guides, and required only for the Neural Firewall Mini-Game & Admin Studio.
+          </p>
+        </div>
+
+        <div class="hero-telemetry reveal">
+          <div class="telemetry-card glass-card">
+            <div class="telemetry-header">
+              <span class="telemetry-title">SYSTEM TELEMETRY</span>
+              <span class="status-badge status-live">● AUTO-SYNC ON</span>
+            </div>
+            <div class="telemetry-stats">
+              <div class="stat-box">
+                <span class="stat-num" id="statLkCount">0</span>
+                <span class="stat-label">🇱🇰 Sri Lanka Updates</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" id="statGlobalCount">0</span>
+                <span class="stat-label">🌍 Global Releases</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" id="statKnowledgeCount">0</span>
+                <span class="stat-label">📚 Knowledge Guides</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" id="statSyncInterval">24h</span>
+                <span class="stat-label">⏱️ Auto-Update Cycle</span>
+              </div>
+            </div>
+            <div class="telemetry-footer">
+              <div>
+                <small>Last Synced</small>
+                <strong id="lastSyncTime">Syncing...</strong>
+              </div>
+              <div>
+                <small>Next Daily Auto-Update</small>
+                <strong id="nextSyncCountdown">—</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Auto-Updating Tech News Section -->
+    <section id="newsSection" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">AUTO-UPDATED DAILY</span>
+            <h2 class="section-title">Sri Lanka & Global Tech Releases</h2>
+            <p class="section-desc">Fresh hardware, AI, software, cybersecurity, and local startup launches updated automatically every day.</p>
+          </div>
+          <div class="news-search-wrap">
+            <input type="search" id="newsSearchInput" class="input-field" placeholder="Search AI, Sri Lanka, startups, cloud..." aria-label="Search tech news" />
+          </div>
+        </div>
+
+        <div class="filter-toolbar reveal">
+          <div class="region-tabs" role="tablist" aria-label="Filter news by region">
+            <button class="tab-btn active" data-region="ALL" type="button">All Updates</button>
+            <button class="tab-btn" data-region="LK" type="button">🇱🇰 Sri Lanka Releases</button>
+            <button class="tab-btn" data-region="GLOBAL" type="button">🌍 International Releases</button>
+          </div>
+          <div id="categoryPills" class="category-pills">
+            <button class="pill-btn active" data-category="ALL" type="button">All Topics</button>
+            <button class="pill-btn" data-category="Sri Lanka Tech" type="button">Sri Lanka Tech</button>
+            <button class="pill-btn" data-category="AI & ML" type="button">AI & ML</button>
+            <button class="pill-btn" data-category="Cybersecurity" type="button">Cybersecurity</button>
+            <button class="pill-btn" data-category="Hardware & Devices" type="button">Hardware</button>
+            <button class="pill-btn" data-category="Cloud & Dev" type="button">Cloud & Dev</button>
+          </div>
+        </div>
+
+        <div id="newsGrid" class="news-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Knowledge Hub Section -->
+    <section id="knowledgeSection" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">TECH KNOWLEDGE BASE</span>
+            <h2 class="section-title">Deep-Dive Engineering & Tech Guides</h2>
+            <p class="section-desc">Clear, practical knowledge modules designed to help learners understand how modern systems actually work.</p>
+          </div>
+        </div>
+
+        <div id="knowledgeGrid" class="knowledge-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative Tech Mini-Game Section (Login Mandatory!) -->
+    <section id="gameSection" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">INTERACTIVE TECH ARENA</span>
+            <h2 class="section-title">Neural Firewall: Packet Breach</h2>
+            <p class="section-desc">
+              Defend the Colombo Core Server! Zap malicious payloads (<code>SQLi</code>, <code>DDOS</code>, <code>0-DAY</code>) before breach, let trusted packets (<code>TLS_OK</code>) pass safely, and trigger golden <code>EMP</code> patches.
+            </p>
+          </div>
+          <div id="playerStatsBar" class="player-stats-bar hidden">
+            <div class="mini-stat">
+              <small>Operator</small>
+              <strong id="gameOperatorName">@user</strong>
+            </div>
+            <div class="mini-stat">
+              <small>Personal Best</small>
+              <strong id="gamePersonalBest">0</strong>
+            </div>
+            <div class="mini-stat">
+              <small>Cyber Rank</small>
+              <strong id="gameCyberRank">Script Kiddie</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-shell glass-card reveal">
+          <!-- Locked Overlay when NOT Signed In -->
+          <div id="gameLockOverlay" class="game-lock-overlay">
+            <div class="lock-card">
+              <div class="lock-icon-ring">🔒</div>
+              <h3>Sign In Required to Play</h3>
+              <p>
+                Reading tech news & knowledge guides is 100% open to everyone. To play <strong>Neural Firewall</strong> and save your cyber score to your private profile, please sign in or create a free unique username.
+              </p>
+              <div class="lock-actions">
+                <button id="gameLoginBtn" class="btn btn-primary btn-lg" type="button">Sign In to Play</button>
+                <button id="gameSignupBtn" class="btn btn-outline btn-lg" type="button">Create Free Account</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Game HUD + Canvas -->
+          <div class="game-hud">
+            <div class="hud-group">
+              <span class="hud-pill">Score: <strong id="hudScore">0</strong></span>
+              <span class="hud-pill">Wave: <strong id="hudWave">1</strong></span>
+              <span class="hud-pill">Combo: <strong id="hudCombo">x1</strong></span>
+            </div>
+            <div class="hud-integrity-wrap">
+              <span>Core Integrity</span>
+              <div class="integrity-track">
+                <div id="hudIntegrityBar" class="integrity-fill" style="width: 100%"></div>
+              </div>
+              <strong id="hudIntegrityText">100%</strong>
+            </div>
+            <div class="hud-controls">
+              <button id="gameSoundBtn" class="btn btn-ghost btn-sm" type="button">🔊 Sound On</button>
+              <button id="gameStartBtn" class="btn btn-primary btn-sm" type="button">▶ Start Mission</button>
+            </div>
+          </div>
+
+          <div class="game-canvas-wrap">
+            <canvas id="gameCanvas" width="900" height="460"></canvas>
+            <div id="gameBannerOverlay" class="game-banner-overlay">
+              <h4 id="gameBannerTitle">NEURAL FIREWALL READY</h4>
+              <p id="gameBannerDesc">Click/Tap red threat packets or press keys [A] [S] [D] [F] / [1] [2] [3] [4] to fire lane lasers. Let green TLS packets pass safely!</p>
+              <button id="gameOverlayStartBtn" class="btn btn-primary btn-lg" type="button">Launch Defense</button>
+            </div>
+          </div>
+
+          <div class="game-legend">
+            <span><i class="dot-red"></i> Red Threats (SQLi / DDOS / TROJAN): <strong>Click or [A/S/D/F] to Zap</strong></span>
+            <span><i class="dot-green"></i> Green Trusted (TLS_OK / LK_NODE): <strong>Let Pass (+Combo!)</strong></span>
+            <span><i class="dot-gold"></i> Gold Power-Up (EMP / PATCH): <strong>Click to Activate</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerSiteName">TechPulse LK</strong>
+        <p>Sharing tech knowledge & daily Sri Lankan + global tech updates. Built with TechShield security.</p>
+      </div>
+      <div class="footer-meta">
+        <span>🔒 User directory is strictly private (Admin-only)</span>
+        <span>⚡ Daily Auto-Updating Feed</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= AUTH MODAL (Sign In / Sign Up / Google / Bot Verifier) ================= -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card glass-card">
+      <button class="modal-close" id="closeAuthModal" type="button" aria-label="Close modal">✕</button>
+
+      <div class="auth-header">
+        <span class="shield-pill">🛡️ TechShield Bot-Protected Auth</span>
+        <h3 id="authModalTitle">Sign In to TechPulse LK</h3>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tabSignIn" class="auth-tab active" type="button">Sign In</button>
+        <button id="tabSignUp" class="auth-tab" type="button">Sign Up</button>
+      </div>
+
+      <!-- Google Login Button + Optional Live GIS Container -->
+      <div class="google-section">
+        <div id="googleGisBtnWrap" class="hidden"></div>
+        <button id="googleCustomBtn" class="btn-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <!-- Google Email + Unique Username Sub-Flow -->
+        <div id="googleFlowBox" class="google-flow-box hidden">
+          <p class="google-flow-note" id="googleFlowNote">Enter your Google email to continue:</p>
+          <div class="form-group">
+            <label for="googleEmailInput">Google Email</label>
+            <input type="email" id="googleEmailInput" class="input-field" placeholder="you@gmail.com" />
+          </div>
+          <div id="googleUsernameGroup" class="form-group hidden">
+            <label for="googleUsernameInput">Choose Unique Username (Cannot repeat)</label>
+            <input type="text" id="googleUsernameInput" class="input-field" placeholder="e.g. kavindu_dev" maxlength="20" />
+            <small id="googleUsernameStatus" class="field-hint"></small>
+          </div>
+          <div class="google-flow-actions">
+            <button id="googleFlowCancelBtn" class="btn btn-ghost btn-sm" type="button">Back</button>
+            <button id="googleFlowSubmitBtn" class="btn btn-primary btn-sm" type="button">Verify & Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-or"><span>or with Email & Password</span></div>
+
+      <form id="authForm" novalidate>
+        <!-- Hidden Honeypot against automated bots -->
+        <div class="hp-trap" aria-hidden="true">
+          <label for="hpWebsite">Website</label>
+          <input type="text" id="hpWebsite" name="website_url" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- Sign Up Only: Unique Username -->
+        <div id="signUpUsernameGroup" class="form-group hidden">
+          <label for="authUsername">Unique Username <span class="req">*</span></label>
+          <input type="text" id="authUsername" class="input-field" placeholder="e.g. sahan_tech (3-20 chars, letters/numbers/_)" maxlength="20" autocomplete="username" />
+          <small id="usernameCheckMsg" class="field-hint">Usernames are unique and cannot repeat.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail" id="authEmailLabel">Email or Username</label>
+          <input type="text" id="authEmail" class="input-field" placeholder="you@example.com or @username" autocomplete="email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" class="input-field" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+
+        <!-- TechShield Bot Verifier Widget -->
+        <div class="bot-verifier-box" id="botVerifierBox">
+          <div class="bot-verifier-head">
+            <span>🛡️ Bot Verifier (Security Check)</span>
+            <button type="button" id="refreshChallengeBtn" class="btn-link" title="New Challenge">↻ Refresh</button>
+          </div>
+
+          <!-- Slider Human Verification -->
+          <div class="slider-verify-wrap">
+            <input type="range" id="humanSlider" min="0" max="100" value="0" class="human-slider" aria-label="Slide to right to verify you are human" />
+            <div class="slider-status" id="sliderStatusText">Slide all the way right to unlock →</div>
+          </div>
+
+          <!-- Dynamic Server-Signed Math/Logic Check -->
+          <div class="challenge-row">
+            <span id="challengeQuestion" class="challenge-question">Loading check...</span>
+            <input type="text" id="challengeAnswer" class="input-field input-sm challenge-input" placeholder="Answer" inputmode="numeric" required />
+          </div>
+        </div>
+
+        <div id="authErrorBox" class="form-error hidden" role="alert"></div>
+
+        <button id="authSubmitBtn" class="btn btn-primary btn-block btn-lg" type="submit">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= KNOWLEDGE / NEWS READER MODAL ================= -->
+  <div id="readerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal-card modal-lg glass-card">
+      <button class="modal-close" id="closeReaderModal" type="button" aria-label="Close reader">✕</button>
+      <div class="reader-meta" id="readerMeta"></div>
+      <h2 id="readerTitle" class="reader-title"></h2>
+      <div id="readerBody" class="reader-body"></div>
+      <div id="readerFooter" class="reader-footer"></div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN STUDIO MODAL (STRICTLY ADMIN ONLY) ================= -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card modal-xl glass-card">
+      <button class="modal-close" id="closeAdminModal" type="button" aria-label="Close Admin Studio">✕</button>
+      <div class="admin-header">
+        <div>
+          <span class="shield-pill">⚡ ADMIN CONTROL STUDIO</span>
+          <h3 id="adminModalTitle">Manage Site, Auto-News, Knowledge & Private Users</h3>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-admin-tab="config" type="button">⚙️ Site & OAuth Config</button>
+        <button class="admin-tab" data-admin-tab="news" type="button">📰 News & Daily Sync</button>
+        <button class="admin-tab" data-admin-tab="knowledge" type="button">📚 Knowledge Hub</button>
+        <button class="admin-tab" data-admin-tab="users" type="button">🔐 Private Users & Sessions</button>
+      </div>
+
+      <!-- Tab 1: Site Config -->
+      <div id="adminTab-config" class="admin-pane">
+        <form id="adminConfigForm" class="admin-form-grid">
+          <div class="form-group">
+            <label>Site Name</label>
+            <input type="text" id="cfgSiteName" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label>Tagline</label>
+            <input type="text" id="cfgTagline" class="input-field" />
+          </div>
+          <div class="form-group full-col">
+            <label>Top Announcement Banner</label>
+            <input type="text" id="cfgAnnouncement" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label>Hero Badge</label>
+            <input type="text" id="cfgHeroBadge" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label>Auto-Update Interval (Hours)</label>
+            <input type="number" id="cfgAutoHours" class="input-field" min="1" max="168" />
+          </div>
+          <div class="form-group full-col">
+            <label>Hero Title</label>
+            <input type="text" id="cfgHeroTitle" class="input-field" />
+          </div>
+          <div class="form-group full-col">
+            <label>Hero Subtitle</label>
+            <textarea id="cfgHeroSubtitle" class="input-field" rows="2"></textarea>
+          </div>
+          <div class="form-group full-col">
+            <label>Google OAuth Client ID (Optional — Leave blank for built-in Local Google Mode)</label>
+            <input type="text" id="cfgGoogleClientId" class="input-field" placeholder="e.g. 123456-abc.apps.googleusercontent.com" />
+          </div>
+          <div class="full-col">
+            <button class="btn btn-primary" type="submit">Save Site Configuration</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 2: News & Daily Sync -->
+      <div id="adminTab-news" class="admin-pane hidden">
+        <div class="admin-toolbar">
+          <button id="adminSyncNewsBtn" class="btn btn-accent" type="button">🔄 Sync Live LK & Global Tech News Now</button>
+          <span id="adminSyncStatus" class="field-hint"></span>
+        </div>
+
+        <form id="adminNewsForm" class="admin-form-grid admin-subcard">
+          <h4 class="full-col">Add Custom Tech News Release</h4>
+          <div class="form-group full-col">
+            <label>Headline Title</label>
+            <input type="text" id="admNewsTitle" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <label>Region</label>
+            <select id="admNewsRegion" class="input-field">
+              <option value="LK">🇱🇰 Sri Lanka Release</option>
+              <option value="GLOBAL">🌍 International Release</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="admNewsCategory" class="input-field">
+              <option value="Sri Lanka Tech">Sri Lanka Tech</option>
+              <option value="AI & ML">AI & ML</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+              <option value="Hardware & Devices">Hardware & Devices</option>
+              <option value="Cloud & Dev">Cloud & Dev</option>
+              <option value="Tech & Innovation">Tech & Innovation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Source Name</label>
+            <input type="text" id="admNewsSource" class="input-field" placeholder="TechPulse Admin" />
+          </div>
+          <div class="form-group">
+            <label>Article Link URL</label>
+            <input type="url" id="admNewsUrl" class="input-field" placeholder="https://..." />
+          </div>
+          <div class="form-group full-col">
+            <label>Summary</label>
+            <textarea id="admNewsSummary" class="input-field" rows="2" required></textarea>
+          </div>
+          <div class="form-group full-col checkbox-row">
+            <label><input type="checkbox" id="admNewsPinned" /> Pin this story to the top</label>
+            <button class="btn btn-primary" type="submit">Publish News Story</button>
+          </div>
+        </form>
+
+        <div id="adminNewsList" class="admin-list"></div>
+      </div>
+
+      <!-- Tab 3: Knowledge Hub -->
+      <div id="adminTab-knowledge" class="admin-pane hidden">
+        <form id="adminKnowledgeForm" class="admin-form-grid admin-subcard">
+          <h4 class="full-col">Publish Tech Knowledge Guide</h4>
+          <div class="form-group full-col">
+            <label>Guide Title</label>
+            <input type="text" id="admKnowTitle" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="admKnowCat" class="input-field" placeholder="AI & ML / Cybersecurity" />
+          </div>
+          <div class="form-group">
+            <label>Difficulty</label>
+            <select id="admKnowDiff" class="input-field">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Read Time</label>
+            <input type="text" id="admKnowReadTime" class="input-field" placeholder="5 min read" />
+          </div>
+          <div class="form-group">
+            <label>Tags (comma separated)</label>
+            <input type="text" id="admKnowTags" class="input-field" placeholder="AI, Cloud, Security" />
+          </div>
+          <div class="form-group full-col">
+            <label>Short Summary</label>
+            <input type="text" id="admKnowSummary" class="input-field" />
+          </div>
+          <div class="form-group full-col">
+            <label>Full Guide Content (Use ## for headings)</label>
+            <textarea id="admKnowContent" class="input-field" rows="4" required></textarea>
+          </div>
+          <div class="full-col">
+            <button class="btn btn-primary" type="submit">Publish Knowledge Guide</button>
+          </div>
+        </form>
+
+        <div id="adminKnowledgeList" class="admin-list"></div>
+      </div>
+
+      <!-- Tab 4: Private Users & Sessions (ADMIN ONLY) -->
+      <div id="adminTab-users" class="admin-pane hidden">
+        <div class="privacy-notice">
+          🔒 <strong>Strict Privacy Enforcement:</strong> User records and active login statuses are NEVER exposed publicly. Only administrators can view this table.
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Auth</th>
+                <th>Status</th>
+                <th>Role</th>
+                <th>Game High Score</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+(function () {
+  // Pure-JS SHA-256 fallback (works even on file:// where crypto.subtle may be unavailable)
+  function sha256Sync(ascii) {
+    function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+    var mathPow = Math.pow, maxWord = mathPow(2, 32), i, j, result = '';
+    var words = [], asciiBitLength = ascii.length * 8;
+    var hash = sha256Sync.h = sha256Sync.h || [], k = sha256Sync.k = sha256Sync.k || [];
+    var primeCounter = k.length, isComposite = {};
+    for (var candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii.length % 64 - 56) ascii += '\x00';
+    for (i = 0; i < ascii.length; i++) {
+      j = ascii.charCodeAt(i);
+      if (j >> 8) return '';
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = ((asciiBitLength / maxWord) | 0);
+    words[words.length] = (asciiBitLength);
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2];
+        var a = hash[0], e = hash[4];
+        var temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+          (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+        var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) {
+      for (j = 3; j + 1; j--) {
+        var b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+    }
+    return result;
+  }
+
+  function hashPass(pw, salt) {
+    let h = sha256Sync(salt + ':' + pw);
+    for (let i = 0; i < 200; i++) h = sha256Sync(h + ':' + salt);
+    return h;
+  }
+
+  function randHex(len) {
+    let s = '';
+    for (let i = 0; i < len; i++) s += Math.floor(Math.random() * 16).toString(16);
+    return s;
+  }
+
+  const DB_KEY = 'techpulselk_standalone_db_v1';
+  const SESSION_KEY = 'techpulselk_standalone_session_v1';
+  const usedNonces = new Set();
+
+  function seedDb() {
+    const now = new Date().toISOString();
+    const adminSalt = 'a1b2c3d4e5f60718';
+    return {
+      siteConfig: {
+        siteName: 'TechPulse LK',
+        tagline: 'Sri Lanka & Global Tech Knowledge Hub',
+        announcement: 'Daily Auto-Sync Active: Tracking Sri Lankan tech releases & global breakthroughs in real time.',
+        heroBadge: 'LIVE TECH INTELLIGENCE • SRI LANKA & GLOBAL',
+        heroTitle: 'Master Tomorrow\'s Tech, Today.',
+        heroSubtitle: 'Explore daily auto-updated tech releases from Sri Lanka and around the world, learn deep engineering concepts, and defend the neural grid.',
+        googleClientId: '',
+        autoUpdateHours: 24,
+        lastNewsSyncAt: '',
+        nextNewsSyncAt: new Date(Date.now() + 86400000).toISOString()
+      },
+      users: [{
+        id: 'usr_admin_001',
+        username: 'Admin',
+        usernameLower: 'admin',
+        email: 'admin@gmail.com',
+        emailLower: 'admin@gmail.com',
+        salt: adminSalt,
+        passwordHash: hashPass('Admin@123', adminSalt),
+        provider: 'email',
+        role: 'admin',
+        avatarColor: '#06b6d4',
+        createdAt: now,
+        lastLoginAt: '',
+        highScore: 12400,
+        gamesPlayed: 1
+      }],
+      sessions: [],
+      news: [
+        {
+          id: 'seed_lk_1',
+          title: 'Sri Lanka\'s Digital Public Infrastructure & AI Readiness Expands Across Colombo Tech Hubs',
+          summary: 'Local engineering teams, fintech startups, and university research labs across Colombo and Kandy are accelerating cloud-native and AI product launches.',
+          url: 'https://news.google.com/search?q=Sri+Lanka+technology',
+          source: 'TechPulse LK Desk',
+          region: 'LK',
+          category: 'Sri Lanka Tech',
+          publishedAt: now,
+          isPinned: false,
+          isAutoFetched: false
+        },
+        {
+          id: 'seed_lk_2',
+          title: 'LankaPay & Local FinTech Ecosystem Roll Out Next-Gen Instant API Integrations',
+          summary: 'Sri Lankan payment infrastructure continues modernizing developer APIs, QR interoperability, and real-time fraud monitoring for local merchants.',
+          url: 'https://news.google.com/search?q=Sri+Lanka+fintech+tech',
+          source: 'Lanka FinTech Watch',
+          region: 'LK',
+          category: 'Sri Lanka Tech',
+          publishedAt: new Date(Date.now() - 10800000).toISOString(),
+          isPinned: false,
+          isAutoFetched: false
+        },
+        {
+          id: 'seed_gl_1',
+          title: 'Next-Generation Multimodal AI Models Bring Real-Time Reasoning to Edge Devices',
+          summary: 'New lightweight quantized neural architectures allow developers to run multimodal reasoning directly on laptops and mobile silicon with minimal latency.',
+          url: 'https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB',
+          source: 'Global Tech Wire',
+          region: 'GLOBAL',
+          category: 'AI & ML',
+          publishedAt: new Date(Date.now() - 7200000).toISOString(),
+          isPinned: false,
+          isAutoFetched: false
+        },
+        {
+          id: 'seed_gl_2',
+          title: 'Zero-Trust Cryptography & Post-Quantum TLS Adoption Accelerates Across Cloud Providers',
+          summary: 'Major cloud networks are enabling hybrid post-quantum key exchange by default to defend long-lived encrypted traffic against future decryption.',
+          url: 'https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB',
+          source: 'CyberSec Monitor',
+          region: 'GLOBAL',
+          category: 'Cybersecurity',
+          publishedAt: new Date(Date.now() - 18000000).toISOString(),
+          isPinned: false,
+          isAutoFetched: false
+        }
+      ],
+      knowledge: [
+        {
+          id: 'know_ai_llm',
+          title: 'How Modern AI & Large Language Models Actually Work',
+          category: 'AI & ML',
+          difficulty: 'Beginner',
+          readTime: '6 min read',
+          summary: 'Understand tokens, embeddings, attention transformers, RAG pipelines, and why prompt context + tool-use powers modern AI agents.',
+          content: '## From Text to Vectors\nEvery word or sub-word is split into **tokens** and mapped to high-dimensional vectors called **embeddings**.\n\n## The Transformer Attention Mechanism\nInstead of reading word-by-word like older RNNs, Transformers compute **Self-Attention** across every token in parallel.\n\n## Retrieval-Augmented Generation (RAG)\nSystems combine vector search with live data retrieval so answers stay grounded in current facts.',
+          tags: ['Transformers', 'RAG', 'AI Agents'],
+          author: 'TechPulse Editorial',
+          updatedAt: now
+        },
+        {
+          id: 'know_zero_trust',
+          title: 'Zero-Trust Web Security: Hashing, HMAC Tokens & Bot Defense',
+          category: 'Cybersecurity',
+          difficulty: 'Intermediate',
+          readTime: '7 min read',
+          summary: 'Learn how production apps protect user databases using salted hashing, signed session tokens, RBAC, and anti-bot verification.',
+          content: '## Never Store Plain Passwords\nAlways hash passwords with a unique per-user cryptographic **salt** and a slow key-derivation function.\n\n## Role-Based Access Control (RBAC)\nNever rely on hiding UI buttons alone! Sensitive routes must verify role permissions before returning data.\n\n## Layered Bot Verification\nCombine cryptographic challenge tokens, honeypot traps, timing checks, and slider verification to block automated abuse.',
+          tags: ['Security', 'RBAC', 'Anti-Bot'],
+          author: 'SecOps Lab LK',
+          updatedAt: now
+        },
+        {
+          id: 'know_lk_ecosystem',
+          title: 'Inside Sri Lanka\'s Tech Ecosystem: Careers, SaaS & Open Source',
+          category: 'Sri Lanka Tech',
+          difficulty: 'Beginner',
+          readTime: '5 min read',
+          summary: 'A practical guide to Sri Lanka\'s software engineering hubs, global remote opportunities, fintech platforms, and open-source communities.',
+          content: '## Building for the World from Sri Lanka\nSri Lankan engineers power global enterprise software, fintech infrastructure, telco APIs, and AI startups across Colombo, Kandy, and Galle.\n\n## Key Skills in High Demand\n- **Full-Stack TypeScript / Cloud Native** (Docker, Kubernetes, Serverless)\n- **AI Engineering & Data Pipelines** (Python, Vector DBs, Evaluation)\n- **Cybersecurity & FinTech Compliance** (OAuth 2.0, API Security)',
+          tags: ['Sri Lanka', 'Careers', 'Startups'],
+          author: 'Colombo Dev Guild',
+          updatedAt: now
+        },
+        {
+          id: 'know_cloud_arch',
+          title: 'Designing High-Availability Cloud APIs & Caching Layers',
+          category: 'Cloud & Dev',
+          difficulty: 'Advanced',
+          readTime: '8 min read',
+          summary: 'Master load balancing, atomic database writes, CDN edge caching, and background schedulers for resilient web platforms.',
+          content: '## Atomic Persistence & Concurrency\nProtect shared storage with locks and atomic writes so concurrent updates never corrupt state.\n\n## Background Workers & Auto-Sync\nDecouple heavy tasks like fetching external RSS feeds into scheduled background workers.',
+          tags: ['Architecture', 'Caching', 'APIs'],
+          author: 'Cloud Guild',
+          updatedAt: now
+        }
+      ]
+    };
+  }
+
+  function loadDb() {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    const seeded = seedDb();
+    saveDb(seeded);
+    return seeded;
+  }
+
+  function saveDb(db) {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+  }
+
+  function inferCat(txt, region) {
+    const l = (txt || '').toLowerCase();
+    if (l.includes('ai') || l.includes('llm') || l.includes('gemini') || l.includes('gpt')) return 'AI & ML';
+    if (l.includes('cyber') || l.includes('security') || l.includes('hack') || l.includes('breach')) return 'Cybersecurity';
+    if (l.includes('chip') || l.includes('gpu') || l.includes('iphone') || l.includes('android') || l.includes('laptop')) return 'Hardware & Devices';
+    if (l.includes('cloud') || l.includes('docker') || l.includes('linux') || l.includes('code') || l.includes('dev')) return 'Cloud & Dev';
+    return region === 'LK' ? 'Sri Lanka Tech' : 'Tech & Innovation';
+  }
+
+  async function syncPublicFeeds(db, force) {
+    const hrs = db.siteConfig.autoUpdateHours || 24;
+    const last = db.siteConfig.lastNewsSyncAt ? new Date(db.siteConfig.lastNewsSyncAt).getTime() : 0;
+    if (!force && last && (Date.now() - last) < hrs * 3600000) return 0;
+
+    const addedItems = [];
+    try {
+      const hn = await fetch('https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=12').then(r => r.json());
+      (hn.hits || []).forEach(h => {
+        if (!h.title) return;
+        addedItems.push({
+          id: 'hn_' + h.objectID,
+          title: h.title,
+          summary: `Trending global engineering & tech release discussion (${h.points || 0} points) on Hacker News.`,
+          url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+          source: 'Hacker News',
+          region: 'GLOBAL',
+          category: inferCat(h.title, 'GLOBAL'),
+          publishedAt: h.created_at || new Date().toISOString(),
+          isPinned: false,
+          isAutoFetched: true
+        });
+      });
+    } catch (_) {}
+
+    try {
+      const devto = await fetch('https://dev.to/api/articles?per_page=8').then(r => r.json());
+      (Array.isArray(devto) ? devto : []).forEach(a => {
+        addedItems.push({
+          id: 'dev_' + a.id,
+          title: a.title,
+          summary: a.description || 'Developer deep-dive article from DEV Community.',
+          url: a.url,
+          source: 'DEV Community',
+          region: 'GLOBAL',
+          category: inferCat(a.title + ' ' + a.description, 'GLOBAL'),
+          publishedAt: a.published_at || new Date().toISOString(),
+          isPinned: false,
+          isAutoFetched: true
+        });
+      });
+    } catch (_) {}
+
+    try {
+      const lk = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://news.google.com/rss/search?q=Sri+Lanka+technology+OR+startup+OR+software&hl=en-LK&gl=LK&ceid=LK:en')).then(r => r.json());
+      (lk.items || []).slice(0, 12).forEach((it, idx) => {
+        addedItems.push({
+          id: 'lk_rss_' + idx + '_' + sha256Sync(it.title || '').slice(0, 8),
+          title: it.title,
+          summary: (it.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200) || 'Latest Sri Lankan technology & startup update.',
+          url: it.link || '#',
+          source: it.author || 'Sri Lanka Tech Feed',
+          region: 'LK',
+          category: inferCat(it.title, 'LK'),
+          publishedAt: it.pubDate ? new Date(it.pubDate).toISOString() : new Date().toISOString(),
+          isPinned: false,
+          isAutoFetched: true
+        });
+      });
+    } catch (_) {}
+
+    const existingTitles = new Set(db.news.map(n => (n.title || '').toLowerCase()));
+    let added = 0;
+    addedItems.forEach(item => {
+      if (!existingTitles.has((item.title || '').toLowerCase())) {
+        existingTitles.add((item.title || '').toLowerCase());
+        db.news.unshift(item);
+        added++;
+      }
+    });
+    db.news.sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0) || new Date(b.publishedAt) - new Date(a.publishedAt));
+    db.news = db.news.slice(0, 75);
+    db.siteConfig.lastNewsSyncAt = new Date().toISOString();
+    db.siteConfig.nextNewsSyncAt = new Date(Date.now() + hrs * 3600000).toISOString();
+    saveDb(db);
+    return added;
+  }
+
+  function safeUser(u) {
+    return u ? { id: u.id, username: u.username, email: u.email, provider: u.provider, role: u.role, avatarColor: u.avatarColor, highScore: u.highScore || 0, gamesPlayed: u.gamesPlayed || 0 } : null;
+  }
+
+  function getCurrentUser(db) {
+    const tok = localStorage.getItem(SESSION_KEY);
+    if (!tok) return null;
+    const s = (db.sessions || []).find(x => x.token === tok && new Date(x.expiresAt).getTime() > Date.now());
+    if (!s) return null;
+    return db.users.find(u => u.id === s.userId) || null;
+  }
+
+  function verifyChallenge(body) {
+    if (body.honeypot) throw new Error('Bot activity detected (honeypot triggered).');
+    if (!body.sliderPassed) throw new Error('Please slide the TechShield human verification bar.');
+    if (!body.challengeToken || !body.challengeAnswer) throw new Error('Please complete the human verification check.');
+    const parts = atob(body.challengeToken).split('|');
+    if (parts.length !== 3) throw new Error('Invalid verification token.');
+    const nonce = parts[0], issued = Number(parts[1]), expected = parts[2];
+    if (Date.now() - issued < 400) throw new Error('Submission was too fast. Please verify manually.');
+    if (usedNonces.has(nonce)) throw new Error('Challenge already used. Refreshing.');
+    if (sha256Sync(nonce + ':' + String(body.challengeAnswer).trim()) !== expected) {
+      throw new Error('Incorrect verification answer. Please try again.');
+    }
+    usedNonces.add(nonce);
+  }
+
+  window.__STANDALONE_API__ = async function (url, opts) {
+    const method = ((opts && opts.method) || 'GET').toUpperCase();
+    const body = opts && opts.body ? JSON.parse(opts.body) : {};
+    const db = loadDb();
+    const current = getCurrentUser(db);
+    const [path, qs] = url.split('?');
+    const params = new URLSearchParams(qs || '');
+
+    if (path === '/api/bootstrap') {
+      await syncPublicFeeds(db, false);
+      return { ok: true, siteConfig: db.siteConfig, news: db.news, knowledge: db.knowledge, currentUser: safeUser(current) };
+    }
+    if (path === '/api/auth/challenge') {
+      const a = 2 + Math.floor(Math.random() * 14), b = 2 + Math.floor(Math.random() * 11);
+      const nonce = randHex(12);
+      const token = btoa(nonce + '|' + Date.now() + '|' + sha256Sync(nonce + ':' + (a + b)));
+      return { ok: true, challenge: { challengeToken: token, question: `Compute: ${a} + ${b} = ?` } };
+    }
+    if (path === '/api/auth/check-username') {
+      const u = (params.get('username') || '').trim();
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(u)) return { ok: true, valid: false, available: false, reason: '3-20 chars (letters, numbers, _).' };
+      const taken = db.users.some(x => x.usernameLower === u.toLowerCase());
+      return { ok: true, valid: true, available: !taken, reason: taken ? 'Username is already taken. Choose another unique username.' : 'Username is available!' };
+    }
+    if (path === '/api/auth/register') {
+      verifyChallenge(body);
+      const username = (body.username || '').trim(), email = (body.email || '').trim(), pw = body.password || '';
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw new Error('Username must be 3-20 alphanumeric/_ chars.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Please enter a valid email address.');
+      if (pw.length < 6) throw new Error('Password must be at least 6 characters.');
+      if (db.users.some(x => x.usernameLower === username.toLowerCase())) throw new Error('That username is already taken. Usernames cannot repeat.');
+      if (db.users.some(x => x.emailLower === email.toLowerCase())) throw new Error('An account with this email already exists.');
+      const salt = randHex(16);
+      const rec = {
+        id: 'usr_' + randHex(8), username, usernameLower: username.toLowerCase(),
+        email, emailLower: email.toLowerCase(), salt, passwordHash: hashPass(pw, salt),
+        provider: 'email', role: 'user', avatarColor: '#06b6d4',
+        createdAt: new Date().toISOString(), lastLoginAt: new Date().toISOString(), highScore: 0, gamesPlayed: 0
+      };
+      const tok = randHex(32);
+      db.users.push(rec);
+      db.sessions.push({ token: tok, userId: rec.id, expiresAt: new Date(Date.now() + 7 * 86400000).toISOString() });
+      saveDb(db);
+      localStorage.setItem(SESSION_KEY, tok);
+      return { ok: true, user: safeUser(rec) };
+    }
+    if (path === '/api/auth/login') {
+      verifyChallenge(body);
+      const id = (body.identifier || body.email || '').trim().toLowerCase(), pw = body.password || '';
+      const u = db.users.find(x => x.emailLower === id || x.usernameLower === id);
+      if (!u) throw new Error('No account found with that email or username.');
+      if (hashPass(pw, u.salt) !== u.passwordHash) throw new Error('Incorrect password. Please check your credentials.');
+      u.lastLoginAt = new Date().toISOString();
+      const tok = randHex(32);
+      db.sessions.push({ token: tok, userId: u.id, expiresAt: new Date(Date.now() + 7 * 86400000).toISOString() });
+      saveDb(db);
+      localStorage.setItem(SESSION_KEY, tok);
+      return { ok: true, user: safeUser(u) };
+    }
+    if (path === '/api/auth/google') {
+      verifyChallenge(body);
+      const email = (body.demoEmail || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Please enter a valid Google email address.');
+      let u = db.users.find(x => x.emailLower === email.toLowerCase());
+      if (!u && !body.username) {
+        const base = email.split('@')[0].replace(/[^a-z0-9_]/gi, '_').slice(0, 14) || 'tech_user';
+        return { ok: true, needsUsername: true, email, suggestedUsername: base };
+      }
+      if (!u) {
+        const uname = (body.username || '').trim();
+        if (!/^[a-zA-Z0-9_]{3,20}$/.test(uname)) throw new Error('Username must be 3-20 alphanumeric/_ chars.');
+        if (db.users.some(x => x.usernameLower === uname.toLowerCase())) throw new Error('That username is already taken.');
+        u = {
+          id: 'usr_' + randHex(8), username: uname, usernameLower: uname.toLowerCase(),
+          email, emailLower: email.toLowerCase(), salt: '', passwordHash: '',
+          provider: 'google', role: 'user', avatarColor: '#8b5cf6',
+          createdAt: new Date().toISOString(), lastLoginAt: new Date().toISOString(), highScore: 0, gamesPlayed: 0
+        };
+        db.users.push(u);
+      } else {
+        u.lastLoginAt = new Date().toISOString();
+      }
+      const tok = randHex(32);
+      db.sessions.push({ token: tok, userId: u.id, expiresAt: new Date(Date.now() + 7 * 86400000).toISOString() });
+      saveDb(db);
+      localStorage.setItem(SESSION_KEY, tok);
+      return { ok: true, user: safeUser(u) };
+    }
+    if (path === '/api/auth/logout') {
+      const tok = localStorage.getItem(SESSION_KEY);
+      db.sessions = (db.sessions || []).filter(s => s.token !== tok);
+      saveDb(db);
+      localStorage.removeItem(SESSION_KEY);
+      return { ok: true };
+    }
+    if (path === '/api/game/score') {
+      if (!current) throw new Error('Authentication required to play and save scores.');
+      const u = db.users.find(x => x.id === current.id);
+      u.gamesPlayed = (u.gamesPlayed || 0) + 1;
+      if ((body.score || 0) > (u.highScore || 0)) u.highScore = body.score;
+      saveDb(db);
+      return { ok: true, highScore: u.highScore, gamesPlayed: u.gamesPlayed };
+    }
+    if (path.startsWith('/api/admin/')) {
+      if (!current || current.role !== 'admin') throw new Error('Forbidden: Admin privileges required.');
+      if (path === '/api/admin/users' && method === 'GET') {
+        const activeIds = new Set((db.sessions || []).filter(s => new Date(s.expiresAt).getTime() > Date.now()).map(s => s.userId));
+        return { ok: true, users: db.users.map(u => ({ ...safeUser(u), isLoggedIn: activeIds.has(u.id) })) };
+      }
+      if (path === '/api/admin/users/role') {
+        const t = db.users.find(u => u.id === body.userId);
+        if (t && !(t.id === current.id && body.role !== 'admin')) { t.role = body.role; saveDb(db); }
+        return { ok: true };
+      }
+      if (path === '/api/admin/config') {
+        Object.assign(db.siteConfig, body);
+        saveDb(db);
+        return { ok: true, siteConfig: db.siteConfig };
+      }
+      if (path === '/api/admin/news/sync') {
+        const added = await syncPublicFeeds(db, true);
+        return { ok: true, sync: { added }, news: db.news, lastNewsSyncAt: db.siteConfig.lastNewsSyncAt, nextNewsSyncAt: db.siteConfig.nextNewsSyncAt };
+      }
+      if (path === '/api/admin/news' && method === 'POST') {
+        const item = { id: 'custom_' + randHex(6), ...body, publishedAt: new Date().toISOString(), isAutoFetched: false };
+        db.news.unshift(item);
+        saveDb(db);
+        return { ok: true, item };
+      }
+      if (path === '/api/admin/news' && method === 'DELETE') {
+        const id = params.get('id');
+        db.news = db.news.filter(n => n.id !== id);
+        saveDb(db);
+        return { ok: true };
+      }
+      if (path === '/api/admin/knowledge' && method === 'POST') {
+        const art = { id: 'know_' + randHex(6), ...body, tags: (body.tags || '').split(',').map(s => s.trim()).filter(Boolean), author: current.username, updatedAt: new Date().toISOString() };
+        db.knowledge.unshift(art);
+        saveDb(db);
+        return { ok: true, article: art };
+      }
+      if (path === '/api/admin/knowledge' && method === 'DELETE') {
+        const id = params.get('id');
+        db.knowledge = db.knowledge.filter(k => k.id !== id);
+        saveDb(db);
+        return { ok: true };
+      }
+    }
+    throw new Error('Endpoint not found.');
+  };
+})();
+</script>
+<script>
+(function () {
+  const THREAT_LABELS = ['SQLi', 'DDOS', 'XSS', 'TROJAN', 'BOTNET', 'RANSOM'];
+  const SAFE_LABELS = ['TLS_OK', 'LK_NODE', 'HTTP/2', 'AI_SYNC', 'SSH_KEY'];
+  const POWER_LABELS = ['EMP_BLAST', 'PATCH+20'];
+  const LANE_KEYS = ['A', 'S', 'D', 'F'];
+
+  class NeuralFirewallGame {
+    constructor(canvas, callbacks) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.callbacks = callbacks || {};
+      this.running = false;
+      this.soundOn = true;
+      this.audioCtx = null;
+
+      this.packets = [];
+      this.lasers = [];
+      this.particles = [];
+      this.popups = [];
+
+      this.score = 0;
+      this.wave = 1;
+      this.combo = 1;
+      this.integrity = 100;
+      this.shake = 0;
+      this.spawnTimer = 0;
+      this.elapsed = 0;
+      this.lastTs = 0;
+      this.rafId = null;
+
+      this.bindInputs();
+      this.drawIdleFrame();
+    }
+
+    getCyberRank(score) {
+      if (score >= 4000) return 'Quantum Overlord';
+      if (score >= 2200) return 'Kernel Architect';
+      if (score >= 1000) return 'Firewall Sentinel';
+      if (score >= 400) return 'Packet Hunter';
+      return 'Script Kiddie';
+    }
+
+    initAudio() {
+      if (!this.soundOn) return;
+      if (!this.audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.audioCtx = new AC();
+      }
+      if (this.audioCtx && this.audioCtx.state === 'suspended') {
+        this.audioCtx.resume().catch(() => {});
+      }
+    }
+
+    playTone(freq, duration, type, vol) {
+      if (!this.soundOn || !this.audioCtx) return;
+      try {
+        const osc = this.audioCtx.createOscillator();
+        const gain = this.audioCtx.createGain();
+        osc.type = type || 'triangle';
+        osc.frequency.setValueAtTime(freq, this.audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq * 0.45), this.audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(vol || 0.08, this.audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(this.audioCtx.destination);
+        osc.start();
+        osc.stop(this.audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    toggleSound() {
+      this.soundOn = !this.soundOn;
+      return this.soundOn;
+    }
+
+    bindInputs() {
+      this.canvas.addEventListener('pointerdown', (e) => {
+        if (!this.running) return;
+        const rect = this.canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (this.canvas.width / rect.width);
+        const y = (e.clientY - rect.top) * (this.canvas.height / rect.height);
+        this.handleClick(x, y);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!this.running) return;
+        const k = e.key.toUpperCase();
+        let lane = -1;
+        if (k === 'A' || k === '1') lane = 0;
+        else if (k === 'S' || k === '2') lane = 1;
+        else if (k === 'D' || k === '3') lane = 2;
+        else if (k === 'F' || k === '4') lane = 3;
+        if (lane >= 0) {
+          e.preventDefault();
+          this.fireLane(lane);
+        }
+      });
+    }
+
+    start() {
+      if (this.callbacks.canPlay && !this.callbacks.canPlay()) {
+        if (this.callbacks.onRequireAuth) this.callbacks.onRequireAuth();
+        return;
+      }
+      this.initAudio();
+      this.packets = [];
+      this.lasers = [];
+      this.particles = [];
+      this.popups = [];
+      this.score = 0;
+      this.wave = 1;
+      this.combo = 1;
+      this.integrity = 100;
+      this.shake = 0;
+      this.spawnTimer = 0.4;
+      this.elapsed = 0;
+      this.running = true;
+      this.lastTs = performance.now();
+      this.syncHud();
+      this.playTone(540, 0.16, 'sine', 0.09);
+
+      if (this.rafId) cancelAnimationFrame(this.rafId);
+      const loop = (ts) => {
+        const dt = Math.min(0.05, (ts - this.lastTs) / 1000);
+        this.lastTs = ts;
+        if (this.running) {
+          this.update(dt);
+          this.draw();
+          this.rafId = requestAnimationFrame(loop);
+        }
+      };
+      this.rafId = requestAnimationFrame(loop);
+    }
+
+    stop(reason) {
+      this.running = false;
+      if (this.rafId) cancelAnimationFrame(this.rafId);
+      this.draw();
+      if (this.callbacks.onGameOver) {
+        this.callbacks.onGameOver({
+          score: this.score,
+          wave: this.wave,
+          reason: reason || 'Core Breached'
+        });
+      }
+    }
+
+    laneCenterX(lane) {
+      const w = this.canvas.width;
+      const laneW = w / 4;
+      return laneW * lane + laneW / 2;
+    }
+
+    spawnPacket() {
+      const lane = Math.floor(Math.random() * 4);
+      const roll = Math.random();
+      let kind = 'threat';
+      let hp = 1;
+      let label = THREAT_LABELS[Math.floor(Math.random() * THREAT_LABELS.length)];
+
+      if (roll < 0.08) {
+        kind = 'power';
+        label = POWER_LABELS[Math.floor(Math.random() * POWER_LABELS.length)];
+      } else if (roll < 0.28) {
+        kind = 'safe';
+        label = SAFE_LABELS[Math.floor(Math.random() * SAFE_LABELS.length)];
+      } else if (this.wave >= 3 && roll > 0.88) {
+        kind = 'boss';
+        hp = 3;
+        label = '0-DAY TITAN';
+      }
+
+      const baseSpeed = 88 + this.wave * 24 + Math.random() * 32;
+      this.packets.push({
+        lane,
+        x: this.laneCenterX(lane),
+        y: -26,
+        radius: kind === 'boss' ? 30 : 22,
+        speed: kind === 'boss' ? baseSpeed * 0.72 : baseSpeed,
+        kind,
+        hp,
+        maxHp: hp,
+        label
+      });
+    }
+
+    handleClick(x, y) {
+      // Check direct hit on any packet first
+      for (let i = this.packets.length - 1; i >= 0; i--) {
+        const p = this.packets[i];
+        const dist = Math.hypot(x - p.x, y - p.y);
+        if (dist <= p.radius + 22) {
+          this.hitPacket(i);
+          return;
+        }
+      }
+      // Otherwise fire at clicked lane
+      const lane = Math.max(0, Math.min(3, Math.floor((x / this.canvas.width) * 4)));
+      this.fireLane(lane);
+    }
+
+    fireLane(lane) {
+      const startX = this.laneCenterX(lane);
+      const startY = this.canvas.height - 44;
+
+      // Target lowest packet in that lane
+      let targetIdx = -1;
+      let maxY = -999;
+      for (let i = 0; i < this.packets.length; i++) {
+        if (this.packets[i].lane === lane && this.packets[i].y > maxY) {
+          maxY = this.packets[i].y;
+          targetIdx = i;
+        }
+      }
+
+      if (targetIdx >= 0) {
+        const p = this.packets[targetIdx];
+        this.lasers.push({ x1: startX, y1: startY, x2: p.x, y2: p.y, life: 0.14, color: '#22d3ee' });
+        this.hitPacket(targetIdx);
+      } else {
+        this.lasers.push({ x1: startX, y1: startY, x2: startX, y2: 20, life: 0.1, color: 'rgba(56,189,248,0.45)' });
+        this.playTone(220, 0.06, 'sine', 0.03);
+      }
+    }
+
+    hitPacket(idx) {
+      const p = this.packets[idx];
+      if (!p) return;
+
+      if (p.kind === 'safe') {
+        // Penalize zapping a trusted packet
+        this.combo = 1;
+        this.integrity = Math.max(0, this.integrity - 8);
+        this.shake = 8;
+        this.emitParticles(p.x, p.y, '#10b981', 12);
+        this.popups.push({ x: p.x, y: p.y, text: 'FALSE POSITIVE -8%', color: '#fb7185', life: 0.9 });
+        this.packets.splice(idx, 1);
+        this.playTone(150, 0.2, 'sawtooth', 0.08);
+        if (this.integrity <= 0) this.stop('Firewall Overloaded');
+        this.syncHud();
+        return;
+      }
+
+      if (p.kind === 'power') {
+        this.emitParticles(p.x, p.y, '#f59e0b', 20);
+        if (p.label === 'PATCH+20') {
+          this.integrity = Math.min(100, this.integrity + 20);
+          this.popups.push({ x: p.x, y: p.y, text: 'CORE +20%', color: '#fbbf24', life: 1.0 });
+        } else {
+          // EMP clears all threat packets
+          let cleared = 0;
+          for (let j = this.packets.length - 1; j >= 0; j--) {
+            if (this.packets[j].kind === 'threat' || this.packets[j].kind === 'boss') {
+              this.emitParticles(this.packets[j].x, this.packets[j].y, '#22d3ee', 12);
+              this.packets.splice(j, 1);
+              cleared++;
+            }
+          }
+          const bonus = cleared * 40;
+          this.score += bonus;
+          this.popups.push({ x: p.x, y: p.y, text: `EMP BLAST +${bonus}`, color: '#fbbf24', life: 1.1 });
+        }
+        const stillIdx = this.packets.indexOf(p);
+        if (stillIdx >= 0) this.packets.splice(stillIdx, 1);
+        this.playTone(760, 0.22, 'triangle', 0.09);
+        this.syncHud();
+        return;
+      }
+
+      // Threat or Boss
+      p.hp -= 1;
+      if (p.hp > 0) {
+        this.emitParticles(p.x, p.y, '#f43f5e', 7);
+        this.playTone(420, 0.08, 'square', 0.05);
+        return;
+      }
+
+      const pts = (p.kind === 'boss' ? 180 : 50) * this.combo;
+      this.score += pts;
+      this.combo = Math.min(8, this.combo + 1);
+      this.emitParticles(p.x, p.y, p.kind === 'boss' ? '#ec4899' : '#f43f5e', p.kind === 'boss' ? 24 : 14);
+      this.popups.push({ x: p.x, y: p.y, text: `+${pts}`, color: '#22d3ee', life: 0.75 });
+      this.packets.splice(idx, 1);
+      this.playTone(p.kind === 'boss' ? 660 : 520, 0.12, 'triangle', 0.07);
+      this.syncHud();
+    }
+
+    emitParticles(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 60 + Math.random() * 190;
+        this.particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 0.45 + Math.random() * 0.25,
+          maxLife: 0.7,
+          color
+        });
+      }
+    }
+
+    update(dt) {
+      this.elapsed += dt;
+      const newWave = 1 + Math.floor(this.elapsed / 12);
+      if (newWave > this.wave) {
+        this.wave = newWave;
+        this.popups.push({
+          x: this.canvas.width / 2,
+          y: 90,
+          text: `WAVE ${this.wave} INCOMING!`,
+          color: '#a855f7',
+          life: 1.3
+        });
+        this.playTone(880, 0.22, 'sine', 0.08);
+      }
+
+      this.spawnTimer -= dt;
+      if (this.spawnTimer <= 0) {
+        this.spawnPacket();
+        this.spawnTimer = Math.max(0.32, 1.15 - this.wave * 0.11);
+      }
+
+      const coreY = this.canvas.height - 46;
+      for (let i = this.packets.length - 1; i >= 0; i--) {
+        const p = this.packets[i];
+        p.y += p.speed * dt;
+
+        if (p.y >= coreY) {
+          if (p.kind === 'safe') {
+            this.score += 20 * this.combo;
+            this.emitParticles(p.x, coreY, '#10b981', 8);
+            this.popups.push({ x: p.x, y: coreY - 12, text: 'VERIFIED +20', color: '#10b981', life: 0.65 });
+            this.playTone(640, 0.07, 'sine', 0.04);
+          } else if (p.kind === 'threat' || p.kind === 'boss') {
+            const dmg = p.kind === 'boss' ? 30 : 16;
+            this.integrity = Math.max(0, this.integrity - dmg);
+            this.combo = 1;
+            this.shake = 12;
+            this.emitParticles(p.x, coreY, '#f43f5e', 18);
+            this.popups.push({ x: p.x, y: coreY - 12, text: `BREACH -${dmg}%`, color: '#f43f5e', life: 0.9 });
+            this.playTone(110, 0.25, 'sawtooth', 0.1);
+          }
+          this.packets.splice(i, 1);
+          this.syncHud();
+          if (this.integrity <= 0) {
+            this.stop('Core Firewall Breached!');
+            return;
+          }
+        }
+      }
+
+      for (let i = this.lasers.length - 1; i >= 0; i--) {
+        this.lasers[i].life -= dt;
+        if (this.lasers[i].life <= 0) this.lasers.splice(i, 1);
+      }
+
+      for (let i = this.particles.length - 1; i >= 0; i--) {
+        const pt = this.particles[i];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.life -= dt;
+        if (pt.life <= 0) this.particles.splice(i, 1);
+      }
+
+      for (let i = this.popups.length - 1; i >= 0; i--) {
+        this.popups[i].y -= 36 * dt;
+        this.popups[i].life -= dt;
+        if (this.popups[i].life <= 0) this.popups.splice(i, 1);
+      }
+
+      if (this.shake > 0) this.shake = Math.max(0, this.shake - dt * 35);
+    }
+
+    syncHud() {
+      if (this.callbacks.onHud) {
+        this.callbacks.onHud({
+          score: this.score,
+          wave: this.wave,
+          combo: this.combo,
+          integrity: this.integrity
+        });
+      }
+    }
+
+    drawIdleFrame() {
+      this.draw();
+    }
+
+    draw() {
+      const ctx = this.ctx;
+      const w = this.canvas.width;
+      const h = this.canvas.height;
+      ctx.save();
+      if (this.shake > 0) {
+        ctx.translate((Math.random() - 0.5) * this.shake, (Math.random() - 0.5) * this.shake);
+      }
+
+      // Background grid
+      ctx.fillStyle = '#050912';
+      ctx.fillRect(0, 0, w, h);
+
+      const laneW = w / 4;
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+      ctx.lineWidth = 1;
+      for (let l = 1; l < 4; l++) {
+        ctx.beginPath();
+        ctx.moveTo(laneW * l, 0);
+        ctx.lineTo(laneW * l, h);
+        ctx.stroke();
+      }
+
+      // Horizontal scanlines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+      for (let y = 40; y < h; y += 46) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      // Firewall Core Line & Nodes
+      const coreY = h - 44;
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, coreY);
+      ctx.lineTo(w, coreY);
+      ctx.stroke();
+
+      for (let l = 0; l < 4; l++) {
+        const cx = this.laneCenterX(l);
+        ctx.fillStyle = '#0f172a';
+        ctx.strokeStyle = '#06b6d4';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, coreY, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(LANE_KEYS[l], cx, coreY);
+      }
+
+      // Lasers
+      for (const lz of this.lasers) {
+        ctx.strokeStyle = lz.color;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(lz.x1, lz.y1);
+        ctx.lineTo(lz.x2, lz.y2);
+        ctx.stroke();
+      }
+
+      // Packets
+      for (const p of this.packets) {
+        let fill = '#f43f5e';
+        let stroke = '#fda4af';
+        if (p.kind === 'safe') { fill = '#10b981'; stroke = '#6ee7b7'; }
+        else if (p.kind === 'power') { fill = '#f59e0b'; stroke = '#fde68a'; }
+        else if (p.kind === 'boss') { fill = '#be185d'; stroke = '#f472b6'; }
+
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(p.x - 42, p.y - 16, 84, 32, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const txt = p.kind === 'boss' ? `${p.label} [${p.hp}]` : p.label;
+        ctx.fillText(txt, p.x, p.y);
+      }
+
+      // Particles
+      for (const pt of this.particles) {
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Floating Popups
+      for (const pop of this.popups) {
+        ctx.globalAlpha = Math.min(1, pop.life * 1.4);
+        ctx.fillStyle = pop.color;
+        ctx.font = '700 14px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(pop.text, pop.x, pop.y);
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.restore();
+    }
+  }
+
+  window.NeuralFirewallGame = NeuralFirewallGame;
+})();
+
+</script>
+<script>
+(function () {
+  const state = {
+    siteConfig: null,
+    news: [],
+    knowledge: [],
+    currentUser: null,
+    regionFilter: 'ALL',
+    categoryFilter: 'ALL',
+    searchQuery: '',
+    authMode: 'signin', // 'signin' | 'signup'
+    challengeToken: '',
+    sliderPassed: false,
+    usernameAvailable: false,
+    googlePendingCredential: '',
+    googleNeedsUsername: false,
+    game: null
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const box = document.createElement('div');
+    box.className = 'toast';
+    box.textContent = msg;
+    $('toastContainer').appendChild(box);
+    setTimeout(() => {
+      box.style.opacity = '0';
+      setTimeout(() => box.remove(), 240);
+    }, 3400);
+  }
+
+  async function api(url, opts) {
+    if (window.location.protocol === 'file:' && window.__STANDALONE_API__) {
+      return window.__STANDALONE_API__(url, opts);
+    }
+    try {
+      const res = await fetch(url, {
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', ...(opts && opts.headers ? opts.headers : {}) },
+        ...opts
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json') && window.__STANDALONE_API__) {
+        return window.__STANDALONE_API__(url, opts);
+      }
+      const data = await res.json().catch(() => ({ ok: false, error: 'Invalid server response' }));
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return data;
+    } catch (err) {
+      if (err && err.name === 'TypeError' && window.__STANDALONE_API__) {
+        return window.__STANDALONE_API__(url, opts);
+      }
+      throw err;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatRelativeTime(iso) {
+    if (!iso) return 'Just now';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return 'Recently';
+    const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (diffSec < 60) return 'Just now';
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+
+  // ================= THEME TOGGLE (TOP NAVBAR) =================
+  function initTheme() {
+    const saved = localStorage.getItem('tp_theme') || 'dark';
+    applyTheme(saved);
+    $('themeToggleBtn').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('tp_theme', next);
+    });
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    $('themeToggleLabel').textContent = theme === 'dark' ? 'Dark' : 'Light';
+  }
+
+  // ================= HERO NEURAL PARTICLE CANVAS =================
+  function initHeroCanvas() {
+    const canvas = $('heroCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = canvas.offsetWidth || window.innerWidth;
+      canvas.height = canvas.offsetHeight || 480;
+      const count = Math.min(55, Math.floor(canvas.width / 24));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        r: 1.5 + Math.random() * 1.8
+      }));
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const dotColor = isDark ? 'rgba(34, 211, 238, 0.55)' : 'rgba(2, 132, 199, 0.45)';
+      const lineBase = isDark ? '56, 189, 248' : '2, 132, 199';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.fillStyle = dotColor;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 130) {
+            ctx.strokeStyle = `rgba(${lineBase}, ${(1 - d / 130) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    step();
+  }
+
+  // ================= SCROLL PROGRESS & REVEAL =================
+  function initScrollEffects() {
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+      $('scrollProgress').style.width = `${pct}%`;
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  }
+
+  // ================= BOOTSTRAP & RENDERING =================
+  async function loadBootstrap() {
+    try {
+      const data = await api('/api/bootstrap');
+      state.siteConfig = data.siteConfig;
+      state.news = data.news || [];
+      state.knowledge = data.knowledge || [];
+      state.currentUser = data.currentUser || null;
+
+      renderSiteConfig();
+      renderAuthState();
+      renderNews();
+      renderKnowledge();
+      updateTelemetry();
+      initGoogleIdentityIfConfigured();
+    } catch (err) {
+      showToast('Failed to load site data: ' + err.message);
+    }
+  }
+
+  function renderSiteConfig() {
+    const cfg = state.siteConfig;
+    if (!cfg) return;
+    $('navSiteName').textContent = cfg.siteName || 'TechPulse LK';
+    $('footerSiteName').textContent = cfg.siteName || 'TechPulse LK';
+    $('navTagline').textContent = cfg.tagline || 'Sri Lanka & Global Tech Hub';
+    $('announcementText').textContent = cfg.announcement || '';
+    $('heroBadge').textContent = cfg.heroBadge || '';
+    $('heroTitle').textContent = cfg.heroTitle || '';
+    $('heroSubtitle').textContent = cfg.heroSubtitle || '';
+    $('statSyncInterval').textContent = `${cfg.autoUpdateHours || 24}h`;
+    document.title = `${cfg.siteName} — ${cfg.tagline}`;
+  }
+
+  function updateTelemetry() {
+    const lk = state.news.filter((n) => n.region === 'LK').length;
+    const gl = state.news.filter((n) => n.region === 'GLOBAL').length;
+    $('statLkCount').textContent = lk;
+    $('statGlobalCount').textContent = gl;
+    $('statKnowledgeCount').textContent = state.knowledge.length;
+
+    const cfg = state.siteConfig;
+    if (cfg && cfg.lastNewsSyncAt) {
+      $('lastSyncTime').textContent = formatRelativeTime(cfg.lastNewsSyncAt);
+    } else {
+      $('lastSyncTime').textContent = 'Syncing now...';
+    }
+
+    if (cfg && cfg.nextNewsSyncAt) {
+      const ms = new Date(cfg.nextNewsSyncAt).getTime() - Date.now();
+      if (ms > 0) {
+        const hrs = Math.floor(ms / 3600000);
+        const mins = Math.floor((ms % 3600000) / 60000);
+        $('nextSyncCountdown').textContent = `${hrs}h ${mins}m`;
+      } else {
+        $('nextSyncCountdown').textContent = 'Due soon';
+      }
+    }
+
+    // Breaking Ticker
+    const topHeadlines = state.news.slice(0, 10);
+    if (topHeadlines.length > 0) {
+      $('tickerTrack').innerHTML = topHeadlines
+        .map((n) => `<span><strong>${n.region === 'LK' ? '🇱🇰 LK' : '🌍 GLOBAL'}</strong> • ${escapeHtml(n.title)}</span>`)
+        .join('');
+    }
+  }
+
+  function renderAuthState() {
+    const u = state.currentUser;
+    if (u) {
+      $('authGuestActions').classList.add('hidden');
+      $('authUserPanel').classList.remove('hidden');
+      $('userHandleText').textContent = `@${u.username}`;
+      $('userScoreText').textContent = `Best: ${u.highScore || 0}`;
+      $('userAvatarInitial').textContent = (u.username || 'U')[0].toUpperCase();
+      $('userAvatarInitial').style.background = u.avatarColor || '#06b6d4';
+
+      // Unlock Mini-Game
+      $('gameLockOverlay').classList.add('hidden');
+      $('navGameLockBadge').textContent = '🎮';
+      $('playerStatsBar').classList.remove('hidden');
+      $('gameOperatorName').textContent = `@${u.username}`;
+      $('gamePersonalBest').textContent = u.highScore || 0;
+      $('gameCyberRank').textContent = state.game ? state.game.getCyberRank(u.highScore || 0) : 'Script Kiddie';
+
+      // Admin Studio visible ONLY to Admin
+      if (u.role === 'admin') {
+        $('navAdminBtn').classList.remove('hidden');
+      } else {
+        $('navAdminBtn').classList.add('hidden');
+      }
+    } else {
+      $('authGuestActions').classList.remove('hidden');
+      $('authUserPanel').classList.add('hidden');
+      $('navAdminBtn').classList.add('hidden');
+      $('gameLockOverlay').classList.remove('hidden');
+      $('navGameLockBadge').textContent = '🔒';
+      $('playerStatsBar').classList.add('hidden');
+      if (state.game && state.game.running) {
+        state.game.stop('Signed Out');
+      }
+    }
+  }
+
+  function renderNews() {
+    const grid = $('newsGrid');
+    const q = state.searchQuery.toLowerCase();
+    const filtered = state.news.filter((n) => {
+      if (state.regionFilter !== 'ALL' && n.region !== state.regionFilter) return false;
+      if (state.categoryFilter !== 'ALL' && n.category !== state.categoryFilter) return false;
+      if (q) {
+        const hay = `${n.title} ${n.summary} ${n.source} ${n.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="news-card"><p>No matching tech releases found. Try clearing your filter or search.</p></div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((n, idx) => {
+      const regionBadge = n.region === 'LK'
+        ? `<span class="region-tag region-lk">🇱🇰 SRI LANKA</span>`
+        : `<span class="region-tag region-global">🌍 GLOBAL</span>`;
+      const pin = n.isPinned ? `📌 ` : '';
+      return `
+        <article class="news-card" style="animation-delay:${Math.min(idx * 35, 300)}ms">
+          <div class="card-badges">
+            ${regionBadge}
+            <span class="cat-tag">${escapeHtml(n.category)}</span>
+          </div>
+          <h3>${pin}${escapeHtml(n.title)}</h3>
+          <p>${escapeHtml(n.summary)}</p>
+          <div class="card-footer">
+            <span>${escapeHtml(n.source)} • ${formatRelativeTime(n.publishedAt)}</span>
+            <button class="btn-link read-news-btn" data-news-id="${escapeHtml(n.id)}" type="button">Read Brief →</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.read-news-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = state.news.find((x) => x.id === btn.dataset.newsId);
+        if (item) openNewsReader(item);
+      });
+    });
+  }
+
+  function renderKnowledge() {
+    const grid = $('knowledgeGrid');
+    grid.innerHTML = state.knowledge.map((k) => `
+      <article class="knowledge-card" data-know-id="${escapeHtml(k.id)}">
+        <div class="card-badges">
+          <span class="diff-badge">${escapeHtml(k.difficulty)}</span>
+          <span class="cat-tag">${escapeHtml(k.readTime)}</span>
+        </div>
+        <h3>${escapeHtml(k.title)}</h3>
+        <p>${escapeHtml(k.summary)}</p>
+        <div class="tag-row">
+          ${(k.tags || []).map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join('')}
+        </div>
+        <div class="card-footer">
+          <span>${escapeHtml(k.category)}</span>
+          <span class="read-link">Open Guide →</span>
+        </div>
+      </article>
+    `).join('');
+
+    grid.querySelectorAll('.knowledge-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const art = state.knowledge.find((x) => x.id === card.dataset.knowId);
+        if (art) openKnowledgeReader(art);
+      });
+    });
+  }
+
+  function openNewsReader(item) {
+    $('readerMeta').innerHTML = `
+      <span class="region-tag ${item.region === 'LK' ? 'region-lk' : 'region-global'}">${item.region === 'LK' ? '🇱🇰 SRI LANKA' : '🌍 GLOBAL'}</span>
+      <span class="diff-badge">${escapeHtml(item.category)}</span>
+      <span class="cat-tag">${escapeHtml(item.source)} • ${formatRelativeTime(item.publishedAt)}</span>
+    `;
+    $('readerTitle').textContent = item.title;
+    $('readerBody').innerHTML = `<p>${escapeHtml(item.summary)}</p>`;
+    $('readerFooter').innerHTML = item.url && item.url !== '#'
+      ? `<span>Auto-synced Tech Release</span><a class="btn btn-primary btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open Original Source ↗</a>`
+      : `<span>TechPulse LK Editorial</span>`;
+    $('readerModal').classList.remove('hidden');
+  }
+
+  function openKnowledgeReader(art) {
+    $('readerMeta').innerHTML = `
+      <span class="diff-badge">${escapeHtml(art.difficulty)}</span>
+      <span class="cat-tag">${escapeHtml(art.category)} • ${escapeHtml(art.readTime)}</span>
+    `;
+    $('readerTitle').textContent = art.title;
+
+    const htmlLines = (art.content || '').split('\n').map((line) => {
+      const tr = line.trim();
+      if (!tr) return '';
+      if (tr.startsWith('## ')) return `<h4>${escapeHtml(tr.slice(3))}</h4>`;
+      if (tr.startsWith('- ')) return `<li>${formatInlineBold(tr.slice(2))}</li>`;
+      return `<p>${formatInlineBold(tr)}</p>`;
+    }).join('');
+
+    $('readerBody').innerHTML = htmlLines;
+    $('readerFooter').innerHTML = `<span>Author: ${escapeHtml(art.author || 'TechPulse Editorial')}</span><span>Updated ${formatRelativeTime(art.updatedAt)}</span>`;
+    $('readerModal').classList.remove('hidden');
+  }
+
+  function formatInlineBold(text) {
+    let safe = escapeHtml(text);
+    safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    safe = safe.replace(/`(.+?)`/g, '<code>$1</code>');
+    return safe;
+  }
+
+  // ================= AUTH & BOT VERIFIER =================
+  async function fetchBotChallenge() {
+    $('challengeQuestion').textContent = 'Loading check...';
+    $('challengeAnswer').value = '';
+    $('humanSlider').value = 0;
+    state.sliderPassed = false;
+    $('sliderStatusText').textContent = 'Slide all the way right to unlock →';
+    $('sliderStatusText').classList.remove('verified');
+    try {
+      const res = await api('/api/auth/challenge');
+      state.challengeToken = res.challenge.challengeToken;
+      $('challengeQuestion').textContent = res.challenge.question;
+    } catch (err) {
+      $('challengeQuestion').textContent = 'Error loading check. Click Refresh.';
+    }
+  }
+
+  function openAuthModal(mode) {
+    state.authMode = mode === 'signup' ? 'signup' : 'signin';
+    $('authErrorBox').classList.add('hidden');
+    $('googleFlowBox').classList.add('hidden');
+    $('googleUsernameGroup').classList.add('hidden');
+    state.googlePendingCredential = '';
+    state.googleNeedsUsername = false;
+    updateAuthModeUI();
+    fetchBotChallenge();
+    $('authModal').classList.remove('hidden');
+  }
+
+  function updateAuthModeUI() {
+    const isUp = state.authMode === 'signup';
+    $('tabSignIn').classList.toggle('active', !isUp);
+    $('tabSignUp').classList.toggle('active', isUp);
+    $('signUpUsernameGroup').classList.toggle('hidden', !isUp);
+    $('authModalTitle').textContent = isUp ? 'Create Free TechPulse Account' : 'Sign In to TechPulse LK';
+    $('authEmailLabel').textContent = isUp ? 'Email Address' : 'Email or Username';
+    $('authEmail').placeholder = isUp ? 'you@example.com' : 'you@example.com or @username';
+    $('authSubmitBtn').textContent = isUp ? 'Create Account' : 'Sign In';
+  }
+
+  let usernameTimer = null;
+  async function checkUsernameLive(inputEl, statusEl) {
+    const val = inputEl.value.trim();
+    if (!val) {
+      statusEl.textContent = 'Usernames are unique and cannot repeat.';
+      statusEl.className = 'field-hint';
+      return false;
+    }
+    try {
+      const res = await api(`/api/auth/check-username?username=${encodeURIComponent(val)}`);
+      statusEl.textContent = res.reason;
+      statusEl.className = `field-hint ${res.valid && res.available ? 'hint-ok' : 'hint-err'}`;
+      return res.valid && res.available;
+    } catch {
+      return false;
+    }
+  }
+
+  function initGoogleIdentityIfConfigured() {
+    const clientId = state.siteConfig && state.siteConfig.googleClientId;
+    if (clientId && window.google && window.google.accounts && window.google.accounts.id) {
+      try {
+        window.google.accounts.id.initialize({
+          client_id: clientId,
+          callback: handleGoogleCredentialResponse
+        });
+        window.google.accounts.id.renderButton($('googleGisBtnWrap'), {
+          theme: 'outline',
+          size: 'large',
+          width: 380
+        });
+        $('googleGisBtnWrap').classList.remove('hidden');
+        $('googleCustomBtn').classList.add('hidden');
+      } catch (_) {}
+    } else {
+      $('googleGisBtnWrap').classList.add('hidden');
+      $('googleCustomBtn').classList.remove('hidden');
+    }
+  }
+
+  async function handleGoogleCredentialResponse(response) {
+    state.googlePendingCredential = response.credential || '';
+    $('googleFlowBox').classList.remove('hidden');
+    $('googleEmailInput').parentElement.classList.add('hidden');
+    $('googleFlowNote').textContent = 'Google token verified! Complete the security check below and click Verify & Continue.';
+  }
+
+  function initAuthEvents() {
+    $('openSignInBtn').addEventListener('click', () => openAuthModal('signin'));
+    $('openSignUpBtn').addEventListener('click', () => openAuthModal('signup'));
+    $('gameLoginBtn').addEventListener('click', () => openAuthModal('signin'));
+    $('gameSignupBtn').addEventListener('click', () => openAuthModal('signup'));
+    $('closeAuthModal').addEventListener('click', () => $('authModal').classList.add('hidden'));
+
+    $('tabSignIn').addEventListener('click', () => { state.authMode = 'signin'; updateAuthModeUI(); });
+    $('tabSignUp').addEventListener('click', () => { state.authMode = 'signup'; updateAuthModeUI(); });
+
+    $('refreshChallengeBtn').addEventListener('click', fetchBotChallenge);
+
+    $('humanSlider').addEventListener('input', (e) => {
+      if (Number(e.target.value) >= 95) {
+        e.target.value = 100;
+        state.sliderPassed = true;
+        $('sliderStatusText').textContent = '✓ Human Slider Verified';
+        $('sliderStatusText').classList.add('verified');
+      } else {
+        state.sliderPassed = false;
+        $('sliderStatusText').textContent = 'Slide all the way right to unlock →';
+        $('sliderStatusText').classList.remove('verified');
+      }
+    });
+
+    $('authUsername').addEventListener('input', () => {
+      clearTimeout(usernameTimer);
+      usernameTimer = setTimeout(() => checkUsernameLive($('authUsername'), $('usernameCheckMsg')), 250);
+    });
+
+    $('googleUsernameInput').addEventListener('input', () => {
+      clearTimeout(usernameTimer);
+      usernameTimer = setTimeout(() => checkUsernameLive($('googleUsernameInput'), $('googleUsernameStatus')), 250);
+    });
+
+    // Google Custom Button (works immediately locally or with GIS)
+    $('googleCustomBtn').addEventListener('click', () => {
+      $('googleFlowBox').classList.remove('hidden');
+      $('googleEmailInput').parentElement.classList.remove('hidden');
+      $('googleUsernameGroup').classList.add('hidden');
+      state.googleNeedsUsername = false;
+      $('googleFlowNote').textContent = state.siteConfig && state.siteConfig.googleClientId
+        ? 'Continue with Google:'
+        : 'Google Sign-In (Local OAuth Mode — Admin can add live Google Client ID in Admin Studio):';
+    });
+
+    $('googleFlowCancelBtn').addEventListener('click', () => {
+      $('googleFlowBox').classList.add('hidden');
+      state.googlePendingCredential = '';
+      state.googleNeedsUsername = false;
+    });
+
+    $('googleFlowSubmitBtn').addEventListener('click', async () => {
+      $('authErrorBox').classList.add('hidden');
+      try {
+        const res = await api('/api/auth/google', {
+          method: 'POST',
+          body: JSON.stringify({
+            credential: state.googlePendingCredential,
+            demoEmail: $('googleEmailInput').value.trim(),
+            username: state.googleNeedsUsername ? $('googleUsernameInput').value.trim() : '',
+            challengeToken: state.challengeToken,
+            challengeAnswer: $('challengeAnswer').value.trim(),
+            honeypot: $('hpWebsite').value,
+            sliderPassed: state.sliderPassed
+          })
+        });
+
+        if (res.needsUsername) {
+          state.googleNeedsUsername = true;
+          $('googleUsernameGroup').classList.remove('hidden');
+          $('googleUsernameInput').value = res.suggestedUsername || '';
+          $('googleFlowNote').textContent = `Welcome ${res.email}! Choose a unique @username (cannot repeat):`;
+          checkUsernameLive($('googleUsernameInput'), $('googleUsernameStatus'));
+          await fetchBotChallenge();
+          return;
+        }
+
+        state.currentUser = res.user;
+        renderAuthState();
+        $('authModal').classList.add('hidden');
+        showToast(`Signed in via Google as @${res.user.username}!`);
+      } catch (err) {
+        $('authErrorBox').textContent = err.message;
+        $('authErrorBox').classList.remove('hidden');
+        fetchBotChallenge();
+      }
+    });
+
+    $('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('authErrorBox').classList.add('hidden');
+
+      const endpoint = state.authMode === 'signup' ? '/api/auth/register' : '/api/auth/login';
+      const payload = {
+        username: $('authUsername').value.trim(),
+        email: $('authEmail').value.trim(),
+        identifier: $('authEmail').value.trim(),
+        password: $('authPassword').value,
+        challengeToken: state.challengeToken,
+        challengeAnswer: $('challengeAnswer').value.trim(),
+        honeypot: $('hpWebsite').value,
+        sliderPassed: state.sliderPassed
+      };
+
+      try {
+        const res = await api(endpoint, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        state.currentUser = res.user;
+        renderAuthState();
+        $('authModal').classList.add('hidden');
+        $('authPassword').value = '';
+        showToast(state.authMode === 'signup'
+          ? `Account created! Welcome @${res.user.username}`
+          : `Welcome back, @${res.user.username}!`);
+      } catch (err) {
+        $('authErrorBox').textContent = err.message;
+        $('authErrorBox').classList.remove('hidden');
+        fetchBotChallenge();
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', async () => {
+      await api('/api/auth/logout', { method: 'POST', body: '{}' }).catch(() => {});
+      state.currentUser = null;
+      renderAuthState();
+      showToast('Signed out securely.');
+    });
+  }
+
+  // ================= MINI-GAME WIRING =================
+  function initGame() {
+    const canvas = $('gameCanvas');
+    if (!canvas || !window.NeuralFirewallGame) return;
+
+    state.game = new window.NeuralFirewallGame(canvas, {
+      canPlay: () => Boolean(state.currentUser),
+      onRequireAuth: () => openAuthModal('signin'),
+      onHud: (hud) => {
+        $('hudScore').textContent = hud.score;
+        $('hudWave').textContent = hud.wave;
+        $('hudCombo').textContent = `x${hud.combo}`;
+        $('hudIntegrityBar').style.width = `${hud.integrity}%`;
+        $('hudIntegrityText').textContent = `${hud.integrity}%`;
+      },
+      onGameOver: async ({ score, wave, reason }) => {
+        $('gameBannerTitle').textContent = `${reason} — Final Score: ${score}`;
+        $('gameBannerDesc').textContent = `Reached Wave ${wave}. Launch again to beat your record!`;
+        $('gameBannerOverlay').classList.remove('hidden');
+
+        if (state.currentUser && score > 0) {
+          try {
+            const res = await api('/api/game/score', {
+              method: 'POST',
+              body: JSON.stringify({ score })
+            });
+            state.currentUser.highScore = res.highScore;
+            state.currentUser.gamesPlayed = res.gamesPlayed;
+            renderAuthState();
+            showToast(`Mission logged! Personal Best: ${res.highScore}`);
+          } catch (_) {}
+        }
+      }
+    });
+
+    const launch = () => {
+      if (!state.currentUser) {
+        openAuthModal('signin');
+        return;
+      }
+      $('gameBannerOverlay').classList.add('hidden');
+      state.game.start();
+    };
+
+    $('gameStartBtn').addEventListener('click', launch);
+    $('gameOverlayStartBtn').addEventListener('click', launch);
+    $('gameSoundBtn').addEventListener('click', () => {
+      const on = state.game.toggleSound();
+      $('gameSoundBtn').textContent = on ? '🔊 Sound On' : '🔇 Muted';
+    });
+  }
+
+  // ================= ADMIN STUDIO (ADMIN ONLY) =================
+  function openAdminStudio() {
+    if (!state.currentUser || state.currentUser.role !== 'admin') {
+      showToast('Admin privileges required.');
+      return;
+    }
+    const cfg = state.siteConfig || {};
+    $('cfgSiteName').value = cfg.siteName || '';
+    $('cfgTagline').value = cfg.tagline || '';
+    $('cfgAnnouncement').value = cfg.announcement || '';
+    $('cfgHeroBadge').value = cfg.heroBadge || '';
+    $('cfgAutoHours').value = cfg.autoUpdateHours || 24;
+    $('cfgHeroTitle').value = cfg.heroTitle || '';
+    $('cfgHeroSubtitle').value = cfg.heroSubtitle || '';
+    $('cfgGoogleClientId').value = cfg.googleClientId || '';
+
+    renderAdminNewsList();
+    renderAdminKnowledgeList();
+    loadAdminUsers();
+    $('adminModal').classList.remove('hidden');
+  }
+
+  function renderAdminNewsList() {
+    $('adminNewsList').innerHTML = state.news.slice(0, 30).map((n) => `
+      <div class="admin-list-item">
+        <div>
+          <strong>${n.isPinned ? '📌 ' : ''}[${n.region}]</strong> ${escapeHtml(n.title)}
+          <small class="field-hint">${escapeHtml(n.source)} • ${escapeHtml(n.category)}</small>
+        </div>
+        <button class="btn btn-danger btn-sm adm-del-news" data-id="${escapeHtml(n.id)}" type="button">Delete</button>
+      </div>
+    `).join('');
+
+    $('adminNewsList').querySelectorAll('.adm-del-news').forEach((b) => {
+      b.addEventListener('click', async () => {
+        await api(`/api/admin/news?id=${encodeURIComponent(b.dataset.id)}`, { method: 'DELETE' });
+        state.news = state.news.filter((x) => x.id !== b.dataset.id);
+        renderNews();
+        updateTelemetry();
+        renderAdminNewsList();
+        showToast('News item deleted.');
+      });
+    });
+  }
+
+  function renderAdminKnowledgeList() {
+    $('adminKnowledgeList').innerHTML = state.knowledge.map((k) => `
+      <div class="admin-list-item">
+        <div>
+          <strong>${escapeHtml(k.title)}</strong>
+          <small class="field-hint">${escapeHtml(k.category)} • ${escapeHtml(k.difficulty)}</small>
+        </div>
+        <button class="btn btn-danger btn-sm adm-del-know" data-id="${escapeHtml(k.id)}" type="button">Delete</button>
+      </div>
+    `).join('');
+
+    $('adminKnowledgeList').querySelectorAll('.adm-del-know').forEach((b) => {
+      b.addEventListener('click', async () => {
+        await api(`/api/admin/knowledge?id=${encodeURIComponent(b.dataset.id)}`, { method: 'DELETE' });
+        state.knowledge = state.knowledge.filter((x) => x.id !== b.dataset.id);
+        renderKnowledge();
+        updateTelemetry();
+        renderAdminKnowledgeList();
+        showToast('Knowledge guide deleted.');
+      });
+    });
+  }
+
+  async function loadAdminUsers() {
+    try {
+      const res = await api('/api/admin/users');
+      $('adminUsersTbody').innerHTML = (res.users || []).map((u) => `
+        <tr>
+          <td><strong>@${escapeHtml(u.username)}</strong></td>
+          <td>${escapeHtml(u.email)}</td>
+          <td>${escapeHtml(u.provider)}</td>
+          <td class="${u.isLoggedIn ? 'status-online' : 'status-offline'}">${u.isLoggedIn ? '● Active Session' : 'Offline'}</td>
+          <td>${escapeHtml(u.role)}</td>
+          <td>${u.highScore || 0} (${u.gamesPlayed || 0} runs)</td>
+          <td>
+            <button class="btn btn-ghost btn-sm adm-toggle-role" data-id="${escapeHtml(u.id)}" data-role="${u.role === 'admin' ? 'user' : 'admin'}" type="button">
+              Make ${u.role === 'admin' ? 'User' : 'Admin'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      $('adminUsersTbody').querySelectorAll('.adm-toggle-role').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try {
+            await api('/api/admin/users/role', {
+              method: 'POST',
+              body: JSON.stringify({ userId: btn.dataset.id, role: btn.dataset.role })
+            });
+            loadAdminUsers();
+            showToast('User role updated.');
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+      });
+    } catch (err) {
+      $('adminUsersTbody').innerHTML = `<tr><td colspan="7">${escapeHtml(err.message)}</td></tr>`;
+    }
+  }
+
+  function initAdminEvents() {
+    $('navAdminBtn').addEventListener('click', openAdminStudio);
+    $('closeAdminModal').addEventListener('click', () => $('adminModal').classList.add('hidden'));
+
+    document.querySelectorAll('.admin-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab').forEach((t) => t.classList.remove('active'));
+        document.querySelectorAll('.admin-pane').forEach((p) => p.classList.add('hidden'));
+        tab.classList.add('active');
+        $(`adminTab-${tab.dataset.adminTab}`).classList.remove('hidden');
+        if (tab.dataset.adminTab === 'users') loadAdminUsers();
+      });
+    });
+
+    $('adminConfigForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api('/api/admin/config', {
+          method: 'POST',
+          body: JSON.stringify({
+            siteName: $('cfgSiteName').value,
+            tagline: $('cfgTagline').value,
+            announcement: $('cfgAnnouncement').value,
+            heroBadge: $('cfgHeroBadge').value,
+            autoUpdateHours: Number($('cfgAutoHours').value) || 24,
+            heroTitle: $('cfgHeroTitle').value,
+            heroSubtitle: $('cfgHeroSubtitle').value,
+            googleClientId: $('cfgGoogleClientId').value
+          })
+        });
+        state.siteConfig = res.siteConfig;
+        renderSiteConfig();
+        initGoogleIdentityIfConfigured();
+        showToast('Site configuration saved!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('adminSyncNewsBtn').addEventListener('click', async () => {
+      $('adminSyncStatus').textContent = 'Fetching live Sri Lanka & Global tech feeds...';
+      try {
+        const res = await api('/api/admin/news/sync', { method: 'POST', body: '{}' });
+        state.news = res.news || [];
+        if (state.siteConfig) {
+          state.siteConfig.lastNewsSyncAt = res.lastNewsSyncAt;
+          state.siteConfig.nextNewsSyncAt = res.nextNewsSyncAt;
+        }
+        renderNews();
+        updateTelemetry();
+        renderAdminNewsList();
+        $('adminSyncStatus').textContent = `Synced! Added ${res.sync.added || 0} new stories.`;
+        showToast(`Live sync complete (+${res.sync.added || 0} new stories)`);
+      } catch (err) {
+        $('adminSyncStatus').textContent = err.message;
+      }
+    });
+
+    $('adminNewsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api('/api/admin/news', {
+          method: 'POST',
+          body: JSON.stringify({
+            title: $('admNewsTitle').value,
+            region: $('admNewsRegion').value,
+            category: $('admNewsCategory').value,
+            source: $('admNewsSource').value,
+            url: $('admNewsUrl').value,
+            summary: $('admNewsSummary').value,
+            isPinned: $('admNewsPinned').checked
+          })
+        });
+        state.news.unshift(res.item);
+        $('adminNewsForm').reset();
+        renderNews();
+        updateTelemetry();
+        renderAdminNewsList();
+        showToast('News story published!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    $('adminKnowledgeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await api('/api/admin/knowledge', {
+          method: 'POST',
+          body: JSON.stringify({
+            title: $('admKnowTitle').value,
+            category: $('admKnowCat').value,
+            difficulty: $('admKnowDiff').value,
+            readTime: $('admKnowReadTime').value,
+            tags: $('admKnowTags').value,
+            summary: $('admKnowSummary').value,
+            content: $('admKnowContent').value
+          })
+        });
+        state.knowledge.unshift(res.article);
+        $('adminKnowledgeForm').reset();
+        renderKnowledge();
+        updateTelemetry();
+        renderAdminKnowledgeList();
+        showToast('Knowledge guide published!');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  }
+
+  // ================= FILTER & MODAL EVENTS =================
+  function initFiltersAndModals() {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.regionFilter = btn.dataset.region;
+        renderNews();
+      });
+    });
+
+    document.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.categoryFilter = btn.dataset.category;
+        renderNews();
+      });
+    });
+
+    $('newsSearchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value.trim();
+      renderNews();
+    });
+
+    $('closeReaderModal').addEventListener('click', () => $('readerModal').classList.add('hidden'));
+
+    // Close modals on backdrop click
+    ['authModal', 'readerModal', 'adminModal'].forEach((id) => {
+      $(id).addEventListener('click', (e) => {
+        if (e.target.id === id) $(id).classList.add('hidden');
+      });
+    });
+  }
+
+  // ================= INIT =================
+  document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    initHeroCanvas();
+    initScrollEffects();
+    initFiltersAndModals();
+    initAuthEvents();
+    initGame();
+    initAdminEvents();
+    loadBootstrap();
+  });
+})();
+
+</script>
+</body>
+</html>
